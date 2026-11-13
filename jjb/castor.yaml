@@ -69,15 +69,21 @@
     name: docker-castor-load
     builders:
         - docker-cache-dir
+        - composer-cache-proxy
         # Zuul sets CASTOR_DISABLED=1 for jobs that fetch their packages from
-        # integration-cache-proxy instead. A non-zero exit makes the condition
-        # false, which skips the load.  T439116
+        # integration-cache-proxy instead. Composer jobs still load Castor
+        # when composer-cache-proxy found the proxy down and wrote no config.
+        # A non-zero exit makes the condition false, which skips the load.
+        # T439116
         - conditional-step:
             condition-kind: shell
             condition-command: |
                 if [ "$CASTOR_DISABLED" = 1 ]; then
-                    echo "CASTOR_DISABLED=1, skipping castor-load"
-                    exit 1
+                    if [ -z "$CACHE_PROXY_COMPOSER_URL" ] || [ -e "$WORKSPACE$COMPOSER_HOME/config.json" ]; then
+                        echo "CASTOR_DISABLED=1, skipping castor-load"
+                        exit 1
+                    fi
+                    echo "integration-cache-proxy is down, loading Castor"
                 fi
             on-evaluation-failure: dont-run
             steps:
@@ -86,6 +92,16 @@
                     args: 'load'
                     volumes:
                         cache:
+
+# Point Composer at integration-cache-proxy when Zuul sets
+# CACHE_PROXY_COMPOSER_URL and the proxy is healthy, otherwise write no config
+# so Composer uses packagist.org.  T444738
+- builder:
+    name: composer-cache-proxy
+    builders:
+        - shell:
+            !include-raw:
+                - composer-cache-proxy.bash
 
 # Job triggered on the central repository instance
 #
