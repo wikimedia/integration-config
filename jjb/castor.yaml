@@ -70,16 +70,25 @@
     builders:
         - docker-cache-dir
         - composer-cache-proxy
+        - npm-cache-proxy
         # Zuul sets CASTOR_DISABLED=1 for jobs that fetch their packages from
-        # integration-cache-proxy instead. Composer jobs still load Castor
-        # when composer-cache-proxy found the proxy down and wrote no config.
+        # integration-cache-proxy instead. Such a job still loads Castor when
+        # composer-cache-proxy or npm-cache-proxy found the proxy down and
+        # wrote no config.
         # A non-zero exit makes the condition false, which skips the load.
         # T439116
         - conditional-step:
             condition-kind: shell
             condition-command: |
                 if [ "$CASTOR_DISABLED" = 1 ]; then
-                    if [ -z "$CACHE_PROXY_COMPOSER_URL" ] || [ -e "$WORKSPACE$COMPOSER_HOME/config.json" ]; then
+                    proxy_down=
+                    if [ -n "$CACHE_PROXY_COMPOSER_URL" ] && [ ! -e "$WORKSPACE$COMPOSER_HOME/config.json" ]; then
+                        proxy_down=1
+                    fi
+                    if [ -n "$CACHE_PROXY_NPM_URL" ] && [ ! -e "$WORKSPACE$npm_config_userconfig" ]; then
+                        proxy_down=1
+                    fi
+                    if [ -z "$proxy_down" ]; then
                         echo "CASTOR_DISABLED=1, skipping castor-load"
                         exit 1
                     fi
@@ -102,6 +111,16 @@
         - shell:
             !include-raw:
                 - composer-cache-proxy.bash
+
+# Point npm at integration-cache-proxy when Zuul sets CACHE_PROXY_NPM_URL and
+# the proxy is healthy, otherwise write no userconfig so npm uses
+# registry.npmjs.org.  T444894
+- builder:
+    name: npm-cache-proxy
+    builders:
+        - shell:
+            !include-raw:
+                - npm-cache-proxy.bash
 
 # Job triggered on the central repository instance
 #

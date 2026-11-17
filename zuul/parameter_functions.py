@@ -178,18 +178,18 @@ def set_parameters(item, job, params):
         params['PUPPETEER_SKIP_CHROMIUM_DOWNLOAD'] = 'true'
 
     # Trial of integration-cache-proxy as UploadWizard's npm registry, in the
-    # test pipeline only so gating is unaffected. The empty npm cache makes
-    # the proxy serve every tarball, so the Castor load is skipped as unused.
-    # T439116
+    # test pipeline only so gating is unaffected. npm-cache-proxy writes the
+    # userconfig only while the proxy is healthy, otherwise npm uses
+    # registry.npmjs.org and the job loads Castor.  T439116 T444894
     if (
         job.name == 'mediawiki-node26'
         and params['ZUUL_PROJECT'] == 'mediawiki/extensions/UploadWizard'
         and params['ZUUL_PIPELINE'] == 'test'
     ):
-        params['npm_config_registry'] = (
+        params['CACHE_PROXY_NPM_URL'] = (
             'http://integration-cache-proxy.integration.eqiad1.wikimedia.cloud'
             ':8080/npm/')
-        params['npm_config_cache'] = '/tmp/npm-cache'
+        params['npm_config_userconfig'] = '/cache/npm-cache-proxy.npmrc'
         params['CASTOR_DISABLED'] = '1'
 
     if 'debian-glue' in job.name:

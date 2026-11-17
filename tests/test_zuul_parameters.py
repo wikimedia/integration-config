@@ -74,7 +74,11 @@ class TestZuulSetParameters(unittest.TestCase):
 
             if disabled:
                 self.assertEqual('1', params['CASTOR_DISABLED'])
-                self.assertIn('npm_config_registry', params)
+                self.assertIn('CACHE_PROXY_NPM_URL', params)
+                self.assertTrue(
+                    params['npm_config_userconfig'].startswith('/cache/'))
+                # npm_config_registry would override the userconfig
+                self.assertNotIn('npm_config_registry', params)
             else:
                 self.assertNotIn('CASTOR_DISABLED', params)
-                self.assertNotIn('npm_config_registry', params)
+                self.assertNotIn('CACHE_PROXY_NPM_URL', params)
