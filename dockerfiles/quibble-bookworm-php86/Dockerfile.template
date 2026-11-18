@@ -1,0 +1,62 @@
+FROM {{ "php86" | image_tag }} as php86
+
+FROM {{ "sury-php" | image_tag }} AS sury-php
+
+FROM {{ "quibble-bookworm" | image_tag }}
+
+ENV PHP_VERSION=8.6
+
+USER root
+
+#############################
+#  Debian packages we need  #
+#############################
+{% set mediawiki_deps|replace('\n', ' ') -%}
+php8.6-apcu
+php8.6-bcmath
+php8.6-cli
+php8.6-curl
+php8.6-fpm
+php8.6-gd
+php8.6-gmp
+php8.6-intl
+php8.6-ldap
+php8.6-mbstring
+php8.6-memcached
+php8.6-mysql
+php8.6-pcov
+php8.6-pgsql
+php8.6-sqlite3
+php8.6-tidy
+php8.6-uuid
+php8.6-xdebug
+php8.6-xml
+php8.6-zip
+{%- endset -%}
+
+# We need to get a newer version of php-ast from sury.org (T174338)
+COPY --from=sury-php /etc/apt/trusted.gpg.d/php.gpg /etc/apt/trusted.gpg.d/php.gpg
+
+RUN {{ "apt-transport-https" | apt_install }} && \
+    echo "deb https://packages.sury.org/php/ bookworm main" > /etc/apt/sources.list.d/php.list
+
+# Pin sury's repo higher for the packages that exist in both bookworm and sury
+COPY sury.pin /etc/apt/preferences.d/sury
+RUN {{ mediawiki_deps | apt_install }} \
+    && /install-php-fpm-conf.sh
+
+# Get a new, standard-across-Wikimedia-CI version of php-ast from our build, rather than using Debian's old one.
+# The careful work to custom-build this is already done in the php84 image, so just re-use.
+COPY --from=php86 /usr/lib/php/20261112/ast.so /usr/lib/php/20261112/ast.so
+COPY --from=php86 /etc/php/8.6/cli/conf.d/20-ast.ini /etc/php/8.6/cli/conf.d/20-ast.ini
+
+# Disable pcov by default, although the performance overhead should be minimal
+# Disable XDebug by default due to its performance impact
+RUN echo 'pcov.enabled=0' >> /etc/php/8.6/mods-available/pcov.ini \
+    && phpdismod xdebug
+
+# Unprivileged
+RUN install --directory /workspace --owner=nobody --group=nogroup
+USER nobody
+WORKDIR /workspace
+ENTRYPOINT ["/usr/local/bin/quibble"]

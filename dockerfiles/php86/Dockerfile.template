@@ -1,0 +1,64 @@
+FROM {{ "php-scratch" | image_tag }} as php-scratch
+
+# Set a standard, new version of php-ast rather than using Debian's older one.
+#
+# We create a stage with php-dev to compile the ast extension from source. This
+# is done as a multistage build to ensure it is compiled with the same version
+# of PHP than the one that will be in the final image (T396312).
+FROM {{ "sury-php" | image_tag }} as ast-builder
+
+USER root
+RUN {{ "php8.6-dev build-essential" | apt_install }}
+RUN install --owner=nobody --group=nogroup --directory /srv/php-ast
+RUN install --owner=nobody --group=nogroup --directory /srv/artifacts
+
+USER nobody
+COPY --from=php-scratch build-extension-ast /build-extension-ast
+RUN cd /srv && /build-extension-ast
+# Outputs: /srv/artifacts/ast.so /srv/artifacts/ast.ini
+
+# Now build the final image
+FROM {{ "sury-php" | image_tag }}
+
+USER root
+
+# zip is needed for composer to install things from dist
+# others are libraries/MediaWiki related
+{% set packages|replace('\n', ' ') -%}
+php8.6-bcmath
+php8.6-cli
+php8.6-curl
+php8.6-dba
+php8.6-excimer
+php8.6-gd
+php8.6-gmp
+php8.6-intl
+php8.6-ldap
+php8.6-mbstring
+php8.6-pcov
+php8.6-redis
+php8.6-sqlite3
+php8.6-uuid
+php8.6-xml
+php8.6-yaml
+php8.6-zip
+zip
+unzip
+{%- endset -%}
+
+RUN {{ packages | apt_install }}
+
+# Set a standard, new version of php-ast rather than using Debian's older one
+COPY --from=ast-builder /srv/artifacts/ast.so /usr/lib/php/20261112/ast.so
+COPY --from=ast-builder /srv/artifacts/ast.ini /etc/php/8.6/cli/conf.d/20-ast.ini
+COPY --from=php-scratch test-ast-tokens.php /test-ast-tokens.php
+RUN php /test-ast-tokens.php
+
+# Disable pcov (re-enabled in phpunit-coverage-*-publish job)
+# Overhead is low, but incompat with profilers/debuggers makes debugging harder
+RUN echo 'pcov.enabled=0' >> /etc/php/8.6/mods-available/pcov.ini
+
+USER nobody
+
+ENTRYPOINT ["php"]
+CMD ["--help"]
