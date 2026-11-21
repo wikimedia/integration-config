@@ -3,7 +3,7 @@ set -euo pipefail +x
 # When Zuul sets CACHE_PROXY_NPM_URL and integration-cache-proxy passes its
 # health check, write an npm userconfig that makes the proxy npm's registry.
 # Otherwise write none, so npm uses registry.npmjs.org and the job loads Castor.
-# T444894
+# With CACHE_PROXY_NO_FALLBACK=1 the build fails instead.  T444894
 
 if [ -z "${CACHE_PROXY_NPM_URL:-}" ]; then
     exit 0
@@ -49,12 +49,26 @@ in_cache() {
 health_url="${CACHE_PROXY_NPM_URL%/}"
 health_url="${health_url%/npm}/health"
 
-if ! curl --fail --silent --show-error --max-time 5 --output /dev/null "$health_url"; then
-    echo "integration-cache-proxy failed its health check, so npm uses registry.npmjs.org and the job loads Castor"
-    # A userconfig left by an earlier build would make the job skip Castor.
-    # shellcheck disable=SC2016
-    in_cache 'rm -f "$npm_config_userconfig"'
-    exit 0
+proxy_healthy() {
+    curl --fail --silent --show-error --max-time 5 --output /dev/null "$health_url"
+}
+
+if ! proxy_healthy; then
+    if [ "${CACHE_PROXY_NO_FALLBACK:-}" != 1 ]; then
+        echo "integration-cache-proxy failed its health check, so npm uses registry.npmjs.org and the job loads Castor"
+        # A userconfig left by an earlier build would make the job skip Castor.
+        # shellcheck disable=SC2016
+        in_cache 'rm -f "$npm_config_userconfig"'
+        exit 0
+    fi
+    # CACHE_PROXY_NO_FALLBACK=1 is for jobs that measure the proxy, where a
+    # build without the proxy is wasted.  Retry once so a blip does not fail
+    # the build.  T445734
+    sleep 5
+    if ! proxy_healthy; then
+        echo "integration-cache-proxy failed its health check twice, so this cache proxy trial build is stopping. This job only evaluates the proxy, so the failure doesn't affect your change. T445734"
+        exit 1
+    fi
 fi
 
 echo "Pointing npm at ${CACHE_PROXY_NPM_URL}"

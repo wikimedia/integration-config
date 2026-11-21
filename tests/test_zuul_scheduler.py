@@ -1352,6 +1352,22 @@ class TestZuulScheduler(unittest.TestCase):
         change.branch = 'es6'
         self.assertTrue(release_job.changeMatches(change))
 
+    def test_cache_proxy_trial_is_non_voting_on_master_only(self):
+        repo = 'mediawiki/extensions/AbuseFilter'
+        job = self.getJob(
+            repo, 'postmerge',
+            'quibble-vendor-mysql-php85-cache-proxy-non-voting')
+
+        self.assertFalse(job.voting)
+        self.assertIn('safe to ignore', job.failure_message)
+
+        change = zuul.model.Change(repo)
+        change.branch = 'master'
+        self.assertTrue(job.changeMatches(change))
+        # Release branches are not part of the trial
+        change.branch = 'REL1_45'
+        self.assertFalse(job.changeMatches(change))
+
     def test_wmf_pipelines_are_only_for_mediawiki(self):
         p = [p.name for p in self.getPipelineProjects('test-wmf')
              if not p.name.startswith((

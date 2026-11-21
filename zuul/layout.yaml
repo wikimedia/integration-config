@@ -1414,6 +1414,13 @@ jobs:
     # Really restrict to master only
     branch: master
 
+  # Temporary cache proxy trial, master only.  Its report lines name the
+  # trial, and the failure line says it is safe to ignore.  T445734
+  - name: quibble-vendor-mysql-php85-cache-proxy-non-voting
+    branch: master
+    success-message: 'SUCCESS Cache proxy trial, full run on a sample of merges. Build'
+    failure-message: 'FAILURE Cache proxy trial, safe to ignore. It only evaluates integration-cache-proxy. Build'
+
   - name: mediawiki-core-doxygen-publish
     mutex: mediawiki-core-doxygen-publish
 
@@ -1612,6 +1619,10 @@ project-templates:
       - quibble-vendor-mysql-php83-selenium
       - mediawiki-node26
       - mwext-phan-vendor-php83
+    # Cache proxy trial on the changes quibble-vendor-mysql-php85 just gated.
+    # T445734
+    postmerge:
+      - quibble-vendor-mysql-php85-cache-proxy-non-voting
 
     test-1_43:
       - mediawiki-node26
@@ -1865,6 +1876,9 @@ project-templates:
       - quibble-vendor-mysql-php85
       - mediawiki-node26
       - mwext-phan-vendor-php83
+    # Cache proxy trial, see extension-quibble.  T445734
+    postmerge:
+      - quibble-vendor-mysql-php85-cache-proxy-non-voting
 
     test-1_43:
       - quibble-composer-mysql-php81

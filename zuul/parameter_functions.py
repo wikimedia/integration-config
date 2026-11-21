@@ -186,11 +186,12 @@ def set_parameters(item, job, params):
         and params['ZUUL_PROJECT'] == 'mediawiki/extensions/UploadWizard'
         and params['ZUUL_PIPELINE'] == 'test'
     ):
-        params['CACHE_PROXY_NPM_URL'] = (
-            'http://integration-cache-proxy.integration.eqiad1.wikimedia.cloud'
-            ':8080/npm/')
+        params['CACHE_PROXY_NPM_URL'] = CACHE_PROXY_URL + '/npm/'
         params['npm_config_userconfig'] = '/cache/npm-cache-proxy.npmrc'
         params['CASTOR_DISABLED'] = '1'
+
+    if job.name == 'quibble-vendor-mysql-php85-cache-proxy-non-voting':
+        set_cache_proxy_trial(params)
 
     if 'debian-glue' in job.name:
 
@@ -228,6 +229,37 @@ def set_parameters(item, job, params):
               == 'operations/debs/contenttranslation/giella-sme'):
             # Heavy build T143546
             params['BUILD_TIMEOUT'] = 180  # minutes
+
+
+# The cache proxy trial runs Quibble on one merge in this many.  A sample is
+# enough to compare with the original job, without doubling that job's load.
+CACHE_PROXY_SAMPLE_EVERY = 10
+
+CACHE_PROXY_URL = (
+    'http://integration-cache-proxy.integration.eqiad1.wikimedia.cloud:8080')
+
+
+def set_cache_proxy_trial(params):
+    """
+    Temporary cache proxy trial: a non-voting copy of
+    quibble-vendor-mysql-php85 that gets its packages from
+    integration-cache-proxy with Castor off.  T445734
+    """
+    # Skipped builds keep Castor off too, so they neither load nor save it.
+    params['CASTOR_DISABLED'] = '1'
+    params['CACHE_PROXY_SAMPLE_EVERY'] = str(CACHE_PROXY_SAMPLE_EVERY)
+    change = params.get('ZUUL_CHANGE')
+    if not change or int(change) % CACHE_PROXY_SAMPLE_EVERY:
+        # No proxy URLs, since they would mark a skipped build as a proxy build
+        params['CACHE_PROXY_TRIAL_SKIP'] = '1'
+        return
+    params['CACHE_PROXY_COMPOSER_URL'] = CACHE_PROXY_URL + '/composer'
+    params['COMPOSER_HOME'] = '/cache/composer-home'
+    params['COMPOSER_CACHE_DIR'] = '/cache/composer'
+    params['CACHE_PROXY_NPM_URL'] = CACHE_PROXY_URL + '/npm/'
+    params['npm_config_userconfig'] = '/cache/npm-cache-proxy.npmrc'
+    # Fail rather than fall back to Castor: a fallback build measures nothing
+    params['CACHE_PROXY_NO_FALLBACK'] = '1'
 
 
 ZUUL_CONFIG_DIR = getZuulConfigDir()

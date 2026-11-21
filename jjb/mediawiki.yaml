@@ -218,6 +218,7 @@
     entrypoint: quibble-with-supervisord
     # Quibble jobs by default skipping several tests, including (T196960) selenium
     quibble_args: '--skip selenium,npm-test,phpunit-standalone,api-testing'
+    reporting_args: '--reporting-url="https://earlywarningbot.toolforge.org"'
     triggers:
         - zuul
     parameters:
@@ -232,14 +233,14 @@
         - docker-castor-load
         - docker-log-dir
         - docker-src-dir
-        - docker-run-with-log-cache-src:
+        - docker-run-with-log-cache-src: &quibble_run
             image: '{docker_image}'
             entrypoint: '{entrypoint|}'
             options: '--tmpfs /workspace/db:size=1G'
             volumes:
                 /srv/git: /srv/git:ro
             args: >-
-                --reporting-url="https://earlywarningbot.toolforge.org"
+                {reporting_args}
                 --packages-source "{packages-source}"
                 --db "{database}"
                 --db-dir /workspace/db
@@ -313,6 +314,35 @@
           - text:
               credential-id: quibble-earlywarningbot-api-key
               variable: QUIBBLE_API_KEY
+
+# Temporary, for the cache proxy trial: a non-voting copy that gets its
+# packages from integration-cache-proxy with Castor off, to compare with the
+# original.  Zuul marks all but a sample of merges with
+# CACHE_PROXY_TRIAL_SKIP=1, which skips Quibble.  The steps before Quibble
+# stay outside the condition: the Castor load is skipped, and the log
+# publishers need log/.  Failures are safe to ignore, so they are not
+# reported to earlywarningbot.  T445734
+- job-template:
+    !!merge : *job_quibble
+    name: quibble-{packages-source}-{database}-{php}-cache-proxy-non-voting
+    reporting_args: ''
+    builders:
+        - docker-castor-load
+        - docker-log-dir
+        - docker-src-dir
+        - conditional-step:
+            condition-kind: shell
+            condition-command: |
+                if [ "$CACHE_PROXY_TRIAL_SKIP" = 1 ]; then
+                    every="$CACHE_PROXY_SAMPLE_EVERY"
+                    echo "Cache proxy trial: full runs happen on 1 in every $every merges (CACHE_PROXY_SAMPLE_EVERY=$every)."
+                    echo "Change $ZUUL_CHANGE is not in the sample, so this build is skipping."
+                    exit 1
+                fi
+            on-evaluation-failure: dont-run
+            steps:
+                - docker-run-with-log-cache-src: *quibble_run
+                - assert-no-mediawiki-errors
 
 # (T232759) This is a special kind of Quibble job that runs the Selenium test suites
 - job-template:
@@ -929,6 +959,13 @@
         # The standalone PHPUnit jobs run only on the production database.
         - quibble-{packages-source}-{database}-{php}-phpunit-standalone:
             database: mysql
+        # Temporary cache proxy trial, a copy of quibble-vendor-mysql-php85.
+        # T445734
+        - quibble-{packages-source}-{database}-{php}-cache-proxy-non-voting:
+            packages-source: vendor
+            database: mysql
+            php:
+                - *quibble_php85
         - mediawiki-coverage-jobs
         - quibble-for-mediawiki-core-{packages-source}-{database}-{php}:
             database: mysql

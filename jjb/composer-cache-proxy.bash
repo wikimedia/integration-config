@@ -4,7 +4,7 @@ set -euo pipefail +x
 # CACHE_PROXY_COMPOSER_URL and integration-cache-proxy passes its health check,
 # write a config into COMPOSER_HOME that sends every package through the proxy.
 # Otherwise write none, so Composer uses packagist.org and the job loads Castor.
-# T444738
+# With CACHE_PROXY_NO_FALLBACK=1 the build fails instead.  T444738
 
 if [ -z "${CACHE_PROXY_COMPOSER_URL:-}" ]; then
     exit 0
@@ -42,12 +42,26 @@ in_cache() {
 # The proxy serves /health next to /composer.
 health_url="${CACHE_PROXY_COMPOSER_URL%/composer}/health"
 
-if ! curl --fail --silent --show-error --max-time 5 --output /dev/null "$health_url"; then
-    echo "integration-cache-proxy failed its health check, so Composer uses packagist.org and the job loads Castor"
-    # A config left by an earlier build would make the job skip Castor.
-    # shellcheck disable=SC2016
-    in_cache 'rm -f "$COMPOSER_HOME/config.json"'
-    exit 0
+proxy_healthy() {
+    curl --fail --silent --show-error --max-time 5 --output /dev/null "$health_url"
+}
+
+if ! proxy_healthy; then
+    if [ "${CACHE_PROXY_NO_FALLBACK:-}" != 1 ]; then
+        echo "integration-cache-proxy failed its health check, so Composer uses packagist.org and the job loads Castor"
+        # A config left by an earlier build would make the job skip Castor.
+        # shellcheck disable=SC2016
+        in_cache 'rm -f "$COMPOSER_HOME/config.json"'
+        exit 0
+    fi
+    # CACHE_PROXY_NO_FALLBACK=1 is for jobs that measure the proxy, where a
+    # build without the proxy is wasted.  Retry once so a blip does not fail
+    # the build.  T445734
+    sleep 5
+    if ! proxy_healthy; then
+        echo "integration-cache-proxy failed its health check twice, so this cache proxy trial build is stopping. This job only evaluates the proxy, so the failure doesn't affect your change. T445734"
+        exit 1
+    fi
 fi
 
 # The proxy is plain http.  Turning off notify-on-install stops Composer from

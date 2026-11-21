@@ -82,3 +82,63 @@ class TestZuulSetParameters(unittest.TestCase):
             else:
                 self.assertNotIn('CASTOR_DISABLED', params)
                 self.assertNotIn('CACHE_PROXY_NPM_URL', params)
+
+    CACHE_PROXY_TRIAL_JOB = \
+        'quibble-vendor-mysql-php85-cache-proxy-non-voting'
+
+    def cache_proxy_trial_params(self, job_name, change):
+        params = {
+            'ZUUL_PROJECT': 'mediawiki/extensions/AbuseFilter',
+            'ZUUL_PIPELINE': 'postmerge',
+            'ZUUL_BRANCH': 'master',
+            }
+        if change is not None:
+            params['ZUUL_CHANGE'] = change
+        zuul_config.set_parameters(None, FakeJob(job_name), params)
+        return params
+
+    def test_cache_proxy_trial_sampled_change_uses_the_proxy(self):
+        params = self.cache_proxy_trial_params(
+            self.CACHE_PROXY_TRIAL_JOB, '1371230')
+
+        self.assertNotIn('CACHE_PROXY_TRIAL_SKIP', params)
+        self.assertEqual('1', params['CASTOR_DISABLED'])
+        self.assertEqual('1', params['CACHE_PROXY_NO_FALLBACK'])
+        self.assertIn('CACHE_PROXY_COMPOSER_URL', params)
+        self.assertIn('CACHE_PROXY_NPM_URL', params)
+        # The builders only write their config under /cache
+        self.assertTrue(params['COMPOSER_HOME'].startswith('/cache/'))
+        self.assertTrue(params['npm_config_userconfig'].startswith('/cache/'))
+
+    def test_cache_proxy_trial_other_changes_skip(self):
+        # None: no ZUUL_CHANGE at all.  Real postmerge builds always set it.
+        for change in ('1371234', None):
+            params = self.cache_proxy_trial_params(
+                self.CACHE_PROXY_TRIAL_JOB, change)
+
+            self.assertEqual('1', params['CACHE_PROXY_TRIAL_SKIP'])
+            self.assertEqual('1', params['CASTOR_DISABLED'])
+            # A proxy URL would mark the build as a proxy build
+            self.assertNotIn('CACHE_PROXY_COMPOSER_URL', params)
+            self.assertNotIn('CACHE_PROXY_NPM_URL', params)
+
+    def test_cache_proxy_trial_otherwise_matches_the_original(self):
+        trial_keys = (
+            'CASTOR_DISABLED',
+            'CACHE_PROXY_SAMPLE_EVERY',
+            'CACHE_PROXY_COMPOSER_URL',
+            'COMPOSER_HOME',
+            'COMPOSER_CACHE_DIR',
+            'CACHE_PROXY_NPM_URL',
+            'npm_config_userconfig',
+            'CACHE_PROXY_NO_FALLBACK',
+            )
+        original = self.cache_proxy_trial_params(
+            'quibble-vendor-mysql-php85', '1371230')
+        trial = self.cache_proxy_trial_params(
+            self.CACHE_PROXY_TRIAL_JOB, '1371230')
+
+        for key in trial_keys:
+            self.assertNotIn(key, original)
+            del trial[key]
+        self.assertEqual(original, trial)
