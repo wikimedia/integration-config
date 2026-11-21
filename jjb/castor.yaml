@@ -15,10 +15,19 @@
               # the save script exits early for any other pipeline. Check the
               # pipeline here as well so other pipelines do not even enqueue a
               # no-op save build, they used to be half of the queue (T434749).
+              # The save script also exits early with CASTOR_DISABLED=1, so do not
+              # enqueue the save build either.  T445734
               - conditional-step:
-                  condition-kind: regex-match
-                  regex: ^(gate-and-submit|postmerge)$
-                  label: '$ZUUL_PIPELINE'
+                  condition-kind: shell
+                  condition-command: |
+                      case "$ZUUL_PIPELINE" in
+                          gate-and-submit|postmerge) ;;
+                          *) exit 1 ;;
+                      esac
+                      if [ "$CASTOR_DISABLED" = 1 ]; then
+                          echo "CASTOR_DISABLED=1, skipping castor-save"
+                          exit 1
+                      fi
                   on-evaluation-failure: dont-run
                   steps:
                    - trigger-builds:

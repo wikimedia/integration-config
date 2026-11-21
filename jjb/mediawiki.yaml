@@ -271,23 +271,35 @@
         # keeping --archive (it preserves times on save and load). If that ever
         # stops holding, the file's content is the same time as epoch
         # milliseconds and can be compared instead.
+        #
+        # With CASTOR_DISABLED=1 Castor never saves the cache, so skip the verify
+        # without starting a container.  T445734
         - postbuildscript:
             builders:
                 - build-on:
                     - SUCCESS
                   build-steps:
-                    - docker-run-with-log-cache-src:
-                        image: '{docker_image}'
-                        entrypoint: 'bash'
-                        args: >-
-                            -c '[[ "$ZUUL_PIPELINE" =~ ^(gate-and-submit|postmerge) ]] || exit 0;
-                            f="$(npm config get cache)/_cacache/_lastverified";
-                            if [[ -n "$(find "$f" -mmin -1440 2>/dev/null)" ]]; then
-                            echo "npm cache verified less than a day ago, skipping npm cache verify";
-                            else
-                            echo "npm cache not verified in the last day, running npm cache verify";
-                            npm cache verify;
-                            fi || :'
+                    - conditional-step:
+                        condition-kind: shell
+                        condition-command: |
+                            if [ "$CASTOR_DISABLED" = 1 ]; then
+                                echo "CASTOR_DISABLED=1, skipping npm cache verify"
+                                exit 1
+                            fi
+                        on-evaluation-failure: dont-run
+                        steps:
+                            - docker-run-with-log-cache-src:
+                                image: '{docker_image}'
+                                entrypoint: 'bash'
+                                args: >-
+                                    -c '[[ "$ZUUL_PIPELINE" =~ ^(gate-and-submit|postmerge) ]] || exit 0;
+                                    f="$(npm config get cache)/_cacache/_lastverified";
+                                    if [[ -n "$(find "$f" -mmin -1440 2>/dev/null)" ]]; then
+                                    echo "npm cache verified less than a day ago, skipping npm cache verify";
+                                    else
+                                    echo "npm cache not verified in the last day, running npm cache verify";
+                                    npm cache verify;
+                                    fi || :'
         - teardown
     wrappers:
         - timeout:
