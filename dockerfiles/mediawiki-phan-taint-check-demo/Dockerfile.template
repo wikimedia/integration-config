@@ -14,8 +14,8 @@ USER nobody
 
 ENV npm_config_cache=/tmp/cache
 RUN git clone --depth=1 https://github.com/emscripten-core/emsdk.git /srv/emsdk \
-    && /srv/emsdk/emsdk install 3.1.69 \
-    && /srv/emsdk/emsdk activate 3.1.69
+    && /srv/emsdk/emsdk install 7.0.1 \
+    && /srv/emsdk/emsdk activate 7.0.1
 
 COPY run.sh /run.sh
 ENTRYPOINT ["/run.sh"]
