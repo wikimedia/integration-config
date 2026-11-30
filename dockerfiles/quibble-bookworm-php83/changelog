@@ -1,3 +1,10 @@
+quibble-bookworm-php83 (1.22.0-s16) wikimedia; urgency=high
+
+   Refresh for update in parent image composer-scratch:
+   (T446581) Upgrade composer to v2.11.3
+
+ -- James D. Forrester <jforrester@wikimedia.org>  Mon, 30 Nov 2026 18:48:33 -0500
+
 quibble-bookworm-php83 (1.22.0-s15) wikimedia; urgency=high
 
    Refresh for update in parent image php-scratch:
