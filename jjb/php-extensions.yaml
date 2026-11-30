@@ -29,7 +29,7 @@
      - php85:
           image: docker-registry.wikimedia.org/releng/php85-compile:8.5.13-s2
      - php86:
-          image: docker-registry.wikimedia.org/releng/php86-compile:8.6.0-s1
+          image: docker-registry.wikimedia.org/releng/php86-compile:8.6.0-s2
     jobs:
       - 'php-compile-{php}'
 
@@ -84,6 +84,6 @@
      - php85:
           image: docker-registry.wikimedia.org/releng/php85-compile:8.5.13-s2
      - php86:
-          image: docker-registry.wikimedia.org/releng/php86-compile:8.6.0-s1
+          image: docker-registry.wikimedia.org/releng/php86-compile:8.6.0-s2
     jobs:
       - 'php-pie-build-{php}'
