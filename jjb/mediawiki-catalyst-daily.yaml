@@ -336,5 +336,16 @@
             wdio-args: ''
             # yamllint disable-line rule:line-length
             json-values: '{{ "extensions": [ {{ "name": "Cite", "enable": true, "branch": "master" }}, {{ "name": "VisualEditor", "enable": true, "branch": "master" }}, {{ "name": "Popups", "enable": true, "branch": "master" }}, {{ "name": "TextExtracts", "enable": true, "branch": "master" }}, {{ "name": "PageImages", "enable": true, "branch": "master" }}, {{ "name": "TemplateData", "enable": true, "branch": "master" }} ], "skins": [ {{ "name": "Vector", "enable": true, "branch": "master" }} ], "otherModules": [ {{ "name": "parsoid", "enable": true, "branch": "master" }} ] }}'
+        - GrowthExperiments:
+            trigger-time: '45 10 * * *'
+            repo: 'mediawiki/extensions/GrowthExperiments'
+            project-slug: 'mw-ext-ge'
+            # The wiki is on a different host. Do not change its LocalSettings.php or run
+            # PrepareBrowserTests from here. The seedTestData step adds the fixtures.
+            runner: 'LOCAL_SETTINGS_PATH=/dev/null MW_SKIP_MAINTENANCE=1 /run-with-xvfb.sh'
+            selenium-command: '@selenium-test'
+            wdio-args: ''
+            # yamllint disable-line rule:line-length
+            json-values: '{{ "seedTestData": true, "extensions": [ {{ "name": "GrowthExperiments", "enable": true, "branch": "master" }}, {{ "name": "CommunityConfiguration", "enable": true, "branch": "master" }}, {{ "name": "VisualEditor", "enable": true, "branch": "master" }}, {{ "name": "PersonalDashboard", "enable": true, "branch": "master" }}, {{ "name": "TestKitchen", "enable": true, "branch": "master" }}, {{ "name": "MobileFrontend", "enable": true, "branch": "master" }}, {{ "name": "EventLogging", "enable": true, "branch": "master" }}, {{ "name": "EventStreamConfig", "enable": true, "branch": "master" }}, {{ "name": "Echo", "enable": true, "branch": "master" }}, {{ "name": "GuidedTour", "enable": true, "branch": "master" }}, {{ "name": "BetaFeatures", "enable": true, "branch": "master" }}, {{ "name": "PageImages", "enable": true, "branch": "master" }}, {{ "name": "PageViewInfo", "enable": true, "branch": "master" }}, {{ "name": "Thanks", "enable": true, "branch": "master" }}, {{ "name": "WikimediaMessages", "enable": true, "branch": "master" }}, {{ "name": "CirrusSearch", "enable": true, "branch": "master" }}, {{ "name": "Elastica", "enable": true, "branch": "master" }} ], "skins": [ {{ "name": "Vector", "enable": true, "branch": "master" }}, {{ "name": "MinervaNeue", "enable": true, "branch": "master" }} ], "otherModules": [ {{ "name": "parsoid", "enable": true, "branch": "master" }} ] }}'
     jobs:
         - 'catalyst-daily-{extension}'
