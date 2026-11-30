@@ -2217,38 +2217,36 @@ project-templates:
       # Not-yet-supported language runtimes
       - composer-package-php86
 
-  - name: php-compile-php82-to-php85
+  - name: php-compile-php82-to-php86
     test:
       # NOTE: Unlike other templates, we test everything in gate-and-submit, not just the main one.
       - php-compile-php82
       - php-compile-php83
       - php-compile-php84
       - php-compile-php85
+      - php-compile-php86
     gate-and-submit:
       - php-compile-php82
       - php-compile-php83
       - php-compile-php84
       - php-compile-php85
-    experimental:
-      # Not-yet-supported language runtimes
       - php-compile-php86
     postmerge:
       - php83-compile-coverage-publish
 
-  - name: php-pie-build-php82-to-php85
+  - name: php-pie-build-php82-to-php86
     test:
       # NOTE: Unlike other templates, we test everything in gate-and-submit, not just the main one.
       - php-pie-build-php82
       - php-pie-build-php83
       - php-pie-build-php84
       - php-pie-build-php85
+      - php-pie-build-php86
     gate-and-submit:
       - php-pie-build-php82
       - php-pie-build-php83
       - php-pie-build-php84
       - php-pie-build-php85
-    experimental:
-      # Not-yet-supported language runtimes
       - php-pie-build-php86
 
   - name: node26
@@ -8678,13 +8676,13 @@ projects:
 
   - name: mediawiki/php/excimer
     template:
-      - name: php-compile-php82-to-php85
-      - name: php-pie-build-php82-to-php85
+      - name: php-compile-php82-to-php86
+      - name: php-pie-build-php82-to-php86
 
   - name: mediawiki/php/luasandbox
     template:
-      - name: php-compile-php82-to-php85
-      - name: php-pie-build-php82-to-php85
+      - name: php-compile-php82-to-php86
+      - name: php-pie-build-php82-to-php86
     postmerge:
       - doxygen-publish
     publish:
@@ -8692,19 +8690,13 @@ projects:
 
   - name: mediawiki/php/wikidiff2
     template:
-      - name: php-compile-php82-to-php85
-      - name: php-pie-build-php82-to-php85
+      - name: php-compile-php82-to-php86
+      - name: php-pie-build-php82-to-php86
 
   - name: mediawiki/php/wmerrors
     template:
-      - name: php-compile-php82-to-php85
-    experimental:
-      # (T423562, T425943) Waiting for implementation of PIE support
-      - php-pie-build-php82
-      - php-pie-build-php83
-      - php-pie-build-php84
-      - php-pie-build-php85
-      - php-pie-build-php86
+      - name: php-compile-php82-to-php86
+      - name: php-pie-build-php82-to-php86
 
   - name: mediawiki/oauthclient-php
     template:
