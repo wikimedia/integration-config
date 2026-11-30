@@ -13,5 +13,5 @@ if [[ -z "$PACKAGE" ]]; then
 fi
 pie --no-interaction repository:add path .
 pie build --no-interaction "${PACKAGE}:*@dev" \
-    --with-php-config /usr/bin/php-config8.5 \
-    --with-phpize-path /usr/bin/phpize8.5
+    --with-php-config /usr/bin/php-config8.6 \
+    --with-phpize-path /usr/bin/phpize8.6
