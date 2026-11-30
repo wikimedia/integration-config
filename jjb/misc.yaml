@@ -54,13 +54,13 @@
     name: phpunit-coverage-publish
     php:
         - php83:
-            docker_image: docker-registry.wikimedia.org/releng/composer-php83:8.3.37-s1
+            docker_image: docker-registry.wikimedia.org/releng/composer-php83:8.3.37-s2
         - php84:
-            docker_image: docker-registry.wikimedia.org/releng/composer-php84:8.4.27-s5
+            docker_image: docker-registry.wikimedia.org/releng/composer-php84:8.4.27-s6
         - php85:
-            docker_image: docker-registry.wikimedia.org/releng/composer-php85:8.5.13-s1
+            docker_image: docker-registry.wikimedia.org/releng/composer-php85:8.5.13-s2
         - php86:
-            docker_image: docker-registry.wikimedia.org/releng/composer-php86:8.6.0
+            docker_image: docker-registry.wikimedia.org/releng/composer-php86:8.6.0-s1
     jobs:
         - phpunit-coverage-{php}-publish
 
