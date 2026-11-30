@@ -21,10 +21,10 @@ curl
 RUN {{ packages | apt_install }}
 
 # Install PIE
-# SHA256 from release attestation: https://github.com/php/pie/attestations/25462151/download
-RUN curl -fsSL https://github.com/php/pie/releases/download/1.4.2/pie.phar \
+# SHA256 from release page: https://github.com/php/pie/releases/tag/1.6.1
+RUN curl -fsSL https://github.com/php/pie/releases/download/1.6.1/pie.phar \
     -o /usr/local/bin/pie \
-    && echo "2333b79a39c31b66b832e938b4a73a5682dace5d98d3745053debbe05d39439f  /usr/local/bin/pie" | sha256sum -c - \
+    && echo "e99400532e25cd3b65cb7b6688df93c9296a689f01bb0a4471869a3cbbac83ba  /usr/local/bin/pie" | sha256sum -c - \
     && chmod +x /usr/local/bin/pie
 
 # Tidy packages

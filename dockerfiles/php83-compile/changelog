@@ -1,3 +1,9 @@
+php83-compile (8.3.37-s2) wikimedia; urgency=high
+
+   Update PIE to 1.6.1
+
+ -- James D. Forrester <jforrester@wikimedia.org>  Mon, 30 Nov 2026 10:14:13 -0500
+
 php83-compile (8.3.37-s1) wikimedia; urgency=high
 
    Refresh for update in parent image php-scratch:
