@@ -152,6 +152,8 @@
                     image: docker-registry.wikimedia.org/releng/composer-php84:8.4.27-s4
                 - php85:
                     image: docker-registry.wikimedia.org/releng/composer-php85:8.5.13
+                - php86:
+                    image: docker-registry.wikimedia.org/releng/composer-php86:8.6.0
         - '{name}-{node_version}':
             node_version:
                - node26:
@@ -888,6 +890,8 @@
         - &quibble_php85
           php85:
             docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php85:1.22.0-s13
+          php86:
+            docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php86:1.22.0
     jobs:
         # MySQL is the production database, so it runs on every PHP version.
         - quibble-{packages-source}-{database}-{php}:
@@ -952,6 +956,8 @@
             docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php84:1.22.0-s12
         - php85:
             docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php85:1.22.0-s13
+        - php86:
+            docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php86:1.22.0
     jobs:
         - quibble-composer-mysql-{php}-non-voting
         - quibble-for-mediawiki-core-composer-mysql-{php}-non-voting

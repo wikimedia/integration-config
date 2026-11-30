@@ -180,6 +180,10 @@
             setup_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php85:1.22.0-s13
             composer_image: docker-registry.wikimedia.org/releng/composer-php85:8.5.13
             phan_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php85:1.22.0-s13
+        - php86:
+            setup_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php86:1.22.0
+            composer_image: docker-registry.wikimedia.org/releng/composer-php86:8.6.0
+            phan_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php86:1.22.0
     packages-source:
         - composer
         - vendor

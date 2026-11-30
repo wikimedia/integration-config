@@ -59,6 +59,8 @@
             docker_image: docker-registry.wikimedia.org/releng/composer-php84:8.4.27-s4
         - php85:
             docker_image: docker-registry.wikimedia.org/releng/composer-php85:8.5.13
+        - php86:
+            docker_image: docker-registry.wikimedia.org/releng/composer-php86:8.6.0
     jobs:
         - phpunit-coverage-{php}-publish
 
