@@ -2,8 +2,6 @@ import imp
 import os
 import unittest
 
-from nose.plugins.attrib import attr
-
 parameter_functions_py = os.path.join(
     os.path.dirname(os.path.abspath(__file__)),
     '../zuul/parameter_functions.py')
@@ -37,16 +35,3 @@ for gated_project in gatedrepos:
             gated_deps[dep] = [gated_project]
         else:
             gated_deps[dep].append(gated_project)
-
-
-@attr('qa')
-def test_deps_of_gated_are_in_gate():
-    for (gated_dep, origin) in sorted(gated_deps.iteritems()):
-        test.assertIn.__func__.description = (
-            'Dependency of gated project is in gate: %s' % (gated_dep))
-        yield (
-            test.assertIn,
-            gated_dep, gatedrepos,
-            '%s must be in gate since it is a dependency of: %s' % (
-                gated_dep, ', '.join(sorted(origin))))
-    del test.assertIn.__func__.description

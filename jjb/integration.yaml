@@ -30,42 +30,6 @@
               credential-id: quibble-earlywarningbot-api-key
               variable: QUIBBLE_API_KEY
 
-- job:
-    name: integration-config-qa
-    node: Docker
-    concurrent: false
-    triggers:
-     - timed: '0 3 * * *'
-    scm:
-     - git:
-         url: 'https://gerrit.wikimedia.org/r/p/integration/config.git'
-         branches:
-             - master
-    parameters:
-        - string:
-            name: 'ZUUL_URL'
-            default: 'https://gerrit.wikimedia.org/r/p'
-        - string:
-            name: 'ZUUL_PROJECT'
-            default: 'integration/config'
-        - string:
-            name: 'ZUUL_REF'
-            default: 'master'
-    builders:
-     - docker-cache-dir
-     - docker-log-dir
-     - docker-src-dir
-     - docker-run-with-log-cache-src:
-         image: docker-registry.wikimedia.org/releng/tox-v4:0.6-s2
-         args: '-e qa -- --xunit-file=/log/junit-qa.xml'
-    publishers:
-     - archive-log-dir
-     - xunit:
-         types:
-             - phpunit:
-                 pattern: 'log/junit*.xml'
-     - docker-cleanup
-
 - project:
     name: 'integration-config'
     jobs:

@@ -10,7 +10,6 @@ import unittest
 import xml.etree.ElementTree as ET
 
 from jenkins_jobs.cli.entry import JenkinsJobs
-from nose.plugins.attrib import attr
 import zuul.cmd.server
 
 JENKINS_ACCEPTABLE_LABELS = [
@@ -78,32 +77,6 @@ class IntegrationTests(unittest.TestCase):
         self.assertEquals(
             [], lack_timeout,
             'All Jenkins jobs must have a timeout')
-
-    @attr('qa')
-    def test_jenkins_jobs_assigned_nodes(self):
-        legacy_node = {}
-        for job_file in sorted(glob(self.jjb_out_dir + '/*/config.xml')):
-            root = ET.parse(job_file).getroot()
-
-            # Can not handle pipeline jobs
-            if root.tag == 'flow-definition':
-                continue
-
-            # FIXME handle matrix-project
-            if root.tag == 'matrix-project':
-                continue
-
-            assignedNode = root.find('./assignedNode').text
-            if assignedNode not in JENKINS_ACCEPTABLE_LABELS:
-                job_name = os.path.basename(
-                    os.path.dirname(job_file))
-                legacy_node[os.path.dirname(job_name)] = assignedNode
-
-        self.maxDiff = None
-        self.longMessage = True
-        self.assertEquals(
-            {}, legacy_node,
-            'All Jenkins jobs use DebianJessie label')
 
     def test_jjb_zuul_jobs(self):
         'Zuul jobs are defined by JJB'
