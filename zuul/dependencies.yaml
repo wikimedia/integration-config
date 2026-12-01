@@ -2997,6 +2997,7 @@ WikimediaCustomizations:
     - IPReputation
     - LoginNotify
     - OATHAuth
+    - PageImages
     - PageViewInfo
     - TestKitchen
     - WikimediaEvents
