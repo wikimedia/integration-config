@@ -8883,10 +8883,9 @@ projects:
     template:
       - name: mediawiki-php-library-php83-to-php85
 
-  # TODO (T446675): Get this passing on PHP 8.6
   - name: mediawiki/libs/php-cssjanus
     template:
-      - name: mediawiki-php-library-php83-to-php85
+      - name: mediawiki-php-library-php83-to-php86
 
   - name: mediawiki/libs/RemexHtml
     template:
