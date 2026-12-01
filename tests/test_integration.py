@@ -5,11 +5,11 @@ from glob import glob
 import logging
 import os
 import shutil
+import subprocess
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 
-from jenkins_jobs.cli.entry import JenkinsJobs
 import zuul.cmd.server
 
 JENKINS_ACCEPTABLE_LABELS = [
@@ -41,14 +41,14 @@ class IntegrationTests(unittest.TestCase):
 
     @staticmethod
     def generate_jjb_jobs(out_dir):
-        jjb_dir = os.path.join(
+        repo_base_path = os.path.realpath(os.path.join(
             os.path.dirname(os.path.abspath(__file__)),
-            '../jjb')
-        jjb_test = JenkinsJobs(args=[
-            'test', jjb_dir, '--config-xml', '-o', out_dir])
-        # Fake the list of plugins to skip retrieval
-        jjb_test.jjb_config.builder['plugins_info'] = []
-        jjb_test.execute()
+            '..'
+        ))
+        subprocess.check_call(
+            ['./jjb-test', '--config-xml', '-o', out_dir],
+            cwd=repo_base_path
+            )
 
     # Merely to show that the config has been generated in setUpClass
     def test_jjb_generate_jobs(self):
