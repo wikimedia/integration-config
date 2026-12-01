@@ -2397,6 +2397,22 @@ project-templates:
       - doxygen-publish
       - phpunit-coverage-php83-publish
 
+  - name: mediawiki-php-library-php83-to-php86
+    test:
+      # NOTE: Unlike other templates, we test everything in gate-and-submit, not just the main one.
+      - composer-package-php83
+      - composer-package-php84
+      - composer-package-php85
+      - composer-package-php86
+    gate-and-submit:
+      - composer-package-php83
+      - composer-package-php84
+      - composer-package-php85
+      - composer-package-php86
+    postmerge:
+      - doxygen-publish
+      - phpunit-coverage-php83-publish
+
   - name: mediawiki-php-library-php84-to-php85
     test:
       # NOTE: Unlike other templates, we test everything in gate-and-submit, not just the main one.
@@ -8464,7 +8480,9 @@ projects:
       - quibble-with-gated-extensions-vendor-mysql-php83
       - quibble-with-gated-extensions-selenium-php83
       # Not-yet-supported language runtimes
+      # TODO (T446675): Get this passing on PHP 8.6
       - parsoidsvc-composer-package-php86
+      - quibble-composer-mysql-php86-non-voting
     postmerge:
       - parsoidsvc-doxygen-publish
       - phpunit-coverage-php83-publish
@@ -8704,107 +8722,127 @@ projects:
 
 #### MediaWiki libraries #######################################
 
+  # TODO (T446675): Get this passing on PHP 8.6
   - name: cdb
     template:
       - name: mediawiki-php-library-php83-to-php85
 
+  # TODO (T446675): Get this passing on PHP 8.6
   - name: purtle
     template:
       - name: mediawiki-php-library-php83-to-php85
 
+  # TODO (T446675): Get this passing on PHP 8.6
   - name: utfnormal
     template:
       - name: mediawiki-php-library-php83-to-php85
 
+  # TODO (T446675): Get this passing on PHP 8.6
   - name: at-ease
     template:
       - name: mediawiki-php-library-php83-to-php85
 
+  # TODO (T446675): Get this passing on PHP 8.6
   - name: base-convert
     template:
       - name: mediawiki-php-library-php83-to-php85
 
   - name: css-sanitizer
     template:
-      - name: mediawiki-php-library-php83-to-php85
+      - name: mediawiki-php-library-php83-to-php86
 
+  # TODO (T446675): Get this passing on PHP 8.6
   - name: php-session-serializer
     template:
       - name: mediawiki-php-library-php83-to-php85
 
+  # TODO (T446675): Get this passing on PHP 8.6
   - name: AhoCorasick
     template:
       - name: mediawiki-php-library-php83-to-php85
 
+  # TODO (T446675): Get this passing on PHP 8.6
   - name: RunningStat
     template:
       - name: mediawiki-php-library-php83-to-php85
 
+  # TODO (T446675): Get this passing on PHP 8.6
   - name: RelPath
     template:
       - name: mediawiki-php-library-php83-to-php85
 
   - name: wikipeg
     template:
-      - name: mediawiki-php-library-php83-to-php85
+      - name: mediawiki-php-library-php83-to-php86
       - name: node26
 
   - name: WrappedString
     template:
-      - name: mediawiki-php-library-php83-to-php85
+      - name: mediawiki-php-library-php83-to-php86
 
+  # TODO (T446675): Get this passing on PHP 8.6
   - name: CLDRPluralRuleParser
     template:
       - name: mediawiki-php-library-php83-to-php85
 
   - name: HtmlFormatter
     template:
-      - name: mediawiki-php-library-php83-to-php85
+      - name: mediawiki-php-library-php83-to-php86
 
+  # TODO (T446675): Get this passing on PHP 8.6
   - name: mediawiki/libs/alea
     template:
       - name: mediawiki-php-library-php83-to-php85
 
+  # TODO (T446675): Get this passing on PHP 8.6
   - name: mediawiki/libs/Assert
     template:
       - name: mediawiki-php-library-php83-to-php85
 
+  # TODO (T446675): Get this passing on PHP 8.6
   - name: mediawiki/libs/Bcp47Code
     template:
       - name: mediawiki-php-library-php83-to-php85
 
+  # TODO (T446675): Get this passing on PHP 8.6
   - name: mediawiki/libs/CloverDiff
     template:
       - name: mediawiki-php-library-php83-to-php85
 
+  # TODO (T446675): Get this passing on PHP 8.6
   - name: mediawiki/libs/CommonPasswords
     template:
       - name: mediawiki-php-library-php83-to-php85
 
+  # TODO (T446675): Get this passing on PHP 8.6
   - name: mediawiki/libs/Dodo
     template:
       - name: mediawiki-php-library-php83-to-php85
 
+  # TODO (T446675): Get this passing on PHP 8.6
   - name: mediawiki/libs/Equivset
     template:
       - name: mediawiki-php-library-php83-to-php85
 
   - name: mediawiki/libs/IDLeDOM
     template:
-      - name: mediawiki-php-library-php83-to-php85
+      - name: mediawiki-php-library-php83-to-php86
 
+  # TODO (T446675): Get this passing on PHP 8.6
   - name: mediawiki/libs/IPAValidator
     template:
       - name: mediawiki-php-library-php83-to-php85
 
   - name: mediawiki/libs/IPUtils
     template:
-      - name: mediawiki-php-library-php83-to-php85
+      - name: mediawiki-php-library-php83-to-php86
 
+  # TODO (T446675): Get this passing on PHP 8.6
   - name: mediawiki/libs/JsonCodec
     template:
       - name: mediawiki-php-library-php83-to-php85
 
+  # TODO (T446675): Get this passing on PHP 8.6
   - name: mediawiki/libs/LangConv
     template:
       - name: mediawiki-php-library-php83-to-php85
@@ -8812,15 +8850,16 @@ projects:
 
   - name: mediawiki/libs/less.php
     template:
-      - name: mediawiki-php-library-php83-to-php85
+      - name: mediawiki-php-library-php83-to-php86
 
+  # TODO (T446675): Get this passing on PHP 8.6
   - name: mediawiki/libs/Message
     template:
      - name: mediawiki-php-library-php83-to-php85
 
   - name: mediawiki/libs/Minify
     template:
-      - name: mediawiki-php-library-php83-to-php85
+      - name: mediawiki-php-library-php83-to-php86
 
   - name: mediawiki/libs/node-cssjanus
     template:
@@ -8829,37 +8868,43 @@ projects:
       - generic-node26-docs-publish
       - generic-node26-browser-direct-coverage-publish
 
+  # TODO (T446675): Get this passing on PHP 8.6
   - name: mediawiki/libs/NormalizedException
     template:
       - name: mediawiki-php-library-php83-to-php85
 
+  # TODO (T446675): Get this passing on PHP 8.6
   - name: mediawiki/libs/ObjectFactory
     template:
       - name: mediawiki-php-library-php83-to-php85
 
+  # TODO (T446675): Get this passing on PHP 8.6
   - name: mediawiki/libs/ParamValidator
     template:
       - name: mediawiki-php-library-php83-to-php85
 
+  # TODO (T446675): Get this passing on PHP 8.6
   - name: mediawiki/libs/php-cssjanus
     template:
       - name: mediawiki-php-library-php83-to-php85
 
   - name: mediawiki/libs/RemexHtml
     template:
-      - name: mediawiki-php-library-php83-to-php85
+      - name: mediawiki-php-library-php83-to-php86
 
+  # TODO (T446675): Get this passing on PHP 8.6
   - name: mediawiki/libs/RequestTimeout
     template:
       - name: mediawiki-php-library-php83-to-php85
 
+  # TODO (T446675): Get this passing on PHP 8.6
   - name: mediawiki/libs/ScopedCallback
     template:
       - name: mediawiki-php-library-php83-to-php85
 
   - name: mediawiki/libs/Shellbox
     template:
-      - name: mediawiki-php-library-php83-to-php85
+      - name: mediawiki-php-library-php83-to-php86
     test:
       - trigger-shellbox-pipeline-test
       # Special direct Phan job, as the production image doesn't have the latest php-ast
@@ -8871,51 +8916,61 @@ projects:
     postmerge:
       - trigger-shellbox-pipeline-publish
 
+  # TODO (T446675): Get this passing on PHP 8.6
   - name: mediawiki/libs/Services
     template:
       - name: mediawiki-php-library-php83-to-php85
 
+  # TODO (T446675): Get this passing on PHP 8.6
   - name: mediawiki/libs/StringUtils
     template:
       - name: mediawiki-php-library-php83-to-php85
 
+  # TODO (T446675): Get this passing on PHP 8.6
   - name: mediawiki/libs/Timestamp
     template:
       - name: mediawiki-php-library-php83-to-php85
 
+  # TODO (T446675): Get this passing on PHP 8.6
   - name: mediawiki/libs/UpdateHistory
     template:
       - name: mediawiki-php-library-php83-to-php85
 
+  # TODO (T446675): Get this passing on PHP 8.6
   - name: mediawiki/libs/UUID
     template:
       - name: mediawiki-php-library-php83-to-php85
 
+  # TODO (T446675): Get this passing on PHP 8.6
   - name: mediawiki/libs/WaitConditionLoop
     template:
       - name: mediawiki-php-library-php83-to-php85
 
+  # TODO (T446675): Get this passing on PHP 8.6
   - name: mediawiki/libs/WebIDL
     template:
       - name: mediawiki-php-library-php83-to-php85
 
   - name: mediawiki/libs/XMPReader
     template:
-      - name: mediawiki-php-library-php83-to-php85
+      - name: mediawiki-php-library-php83-to-php86
 
   - name: mediawiki/libs/Zest
     template:
-      - name: mediawiki-php-library-php83-to-php85
+      - name: mediawiki-php-library-php83-to-php86
 
+  # TODO (T446675): Get this passing on PHP 8.6
   - name: mediawiki/libs/ZestJQ
     template:
       - name: mediawiki-php-library-php83-to-php85
       - name: node26
 
+  # TODO (T446675): Get this passing on PHP 8.6
   - name: performance/excimer-ui-client
     template:
       - name: mediawiki-php-library-php83-to-php85
 
+  # TODO (T446675): Get this passing on PHP 8.6
   - name: performance/excimer-ui-server
     template:
       - name: mediawiki-php-library-php83-to-php85
@@ -9543,7 +9598,7 @@ projects:
 
   - name: design/codex-php
     template:
-      - name: mediawiki-php-library-php83-to-php85
+      - name: mediawiki-php-library-php83-to-php86
 
   - name: design/landing-page
     template:
