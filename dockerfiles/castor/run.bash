@@ -4,6 +4,7 @@ set -e
 
 case ${1:-missing} in
     clear)
+        find /cache -mindepth 1 -type d ! -perm -u+w -exec chmod u+w {} +
         find /cache -mindepth 1 -delete
         ;;
     config)
