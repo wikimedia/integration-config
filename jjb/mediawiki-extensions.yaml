@@ -142,7 +142,7 @@
      # Now run Phan
      - docker-run-with-log-cache-src:
         environment:
-            PHAN_COLOR_SCHEME: light
+            PHAN_COLOR_SCHEME: light_high_contrast
         image: '{phan_image}'
         memory: 7G  # Instances have 24G of RAM and 3 executors
         entrypoint: /run-phan.sh

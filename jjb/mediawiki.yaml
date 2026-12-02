@@ -188,7 +188,7 @@
         memory: 7G  # Instances have 24G of RAM and 3 executors
         entrypoint: /run-phan-core.sh
         environment:
-            PHAN_COLOR_SCHEME: light
+            PHAN_COLOR_SCHEME: light_high_contrast
         args: '--color'
         srcdir: /mediawiki
     publishers:

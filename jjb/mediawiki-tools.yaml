@@ -63,7 +63,7 @@
          image: docker-registry.wikimedia.org/releng/mediawiki-phan-testrun:8.3.37-s2
          memory: 7G  # Instances have 24G of RAM and 3 executors
          environment:
-             PHAN_COLOR_SCHEME: light
+             PHAN_COLOR_SCHEME: light_high_contrast
          workdir: /src
          args: '--color'
     publishers:
