@@ -235,7 +235,7 @@
         - docker-run-with-log-cache-src:
             image: '{docker_image}'
             entrypoint: '{entrypoint|}'
-            options: '--tmpfs /workspace/db:size=320M'
+            options: '--tmpfs /workspace/db:size=1G'
             volumes:
                 /srv/git: /srv/git:ro
             args: >-
