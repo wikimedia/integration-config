@@ -3278,9 +3278,6 @@ projects:
   - { name: operations/debs/confd,                            test: ['debian-glue-non-voting'] }
   - { name: operations/debs/debdeploy,                        test: ['debian-glue-non-voting'] }
   - { name: operations/debs/docker-distribution,              test: ['debian-glue-non-voting'] }
-  - name: operations/debs/doxygen
-    template:
-      - name: debian-glue
   - name: operations/debs/dragonfly
     test:
       - debian-glue-backports
@@ -11966,6 +11963,10 @@ projects:
   - name: operations/debs/coredns
     template:
       - name: archived
+
+  - name: operations/debs/doxygen
+    template:
+      - name: archived # T446952
 
   - name: operations/debs/elastalert
     template:
