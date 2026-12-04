@@ -295,7 +295,7 @@
             default: 'mw-ext-wl-ci-daily-${BUILD_NUMBER}'
         - string:
             name: 'ZUUL_URL'
-            default: 'https://gerrit.wikimedia.org/r/p'
+            default: 'https://gerrit.wikimedia.org/r'
         - string:
             name: 'ZUUL_PROJECT'
             default: 'mediawiki/extensions/WikiLambda'
