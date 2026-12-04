@@ -343,7 +343,7 @@
             default: 'mediawiki/extensions/{project}'
         - string:
             name: 'ZUUL_URL'
-            default: 'https://gerrit.wikimedia.org/r/p'
+            default: 'https://gerrit.wikimedia.org/r'
         - string:
             name: 'ZUUL_REF'
             default: 'master'
