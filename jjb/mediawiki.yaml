@@ -291,7 +291,10 @@
         - teardown
     wrappers:
         - timeout:
-            timeout: 60 # Quibble jobs for Wikibase 'stack' can take ~45 mins
+            # Wikibase jobs used to take 45+ minutes long. We have since split
+            # PHPUnit and Browser tests to their own jobs and introduced
+            # parallelization.   This can certainly be lowered further.
+            timeout: 30
             fail: true
         - timestamps
         - credentials-binding:
