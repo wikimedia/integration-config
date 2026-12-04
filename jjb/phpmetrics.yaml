@@ -47,7 +47,7 @@
                 cron: '@daily'
       scm:
           - git:
-                url: 'https://gerrit.wikimedia.org/r/p/{repo}.git'
+                url: 'https://gerrit.wikimedia.org/r/{repo}'
                 shallow-clone: true
                 branches:
                     - master

@@ -71,7 +71,7 @@
             cron: '@hourly'
     scm:
         - git:
-            url: 'https://gerrit.wikimedia.org/r/p/mediawiki/core.git'
+            url: 'https://gerrit.wikimedia.org/r/mediawiki/core'
             do-not-fetch-tags: true
             branches:
                 - :^origin/master
@@ -94,7 +94,7 @@
                 --reference /srv/git/mediawiki/vendor.git \
                 --branch "$GIT_LOCAL_BRANCH" \
                 -- \
-                https://gerrit.wikimedia.org/r/p/mediawiki/vendor.git \
+                https://gerrit.wikimedia.org/r/mediawiki/vendor \
                 src/vendor
         - shell: |
             echo -e '<?php\n$wgServer = "http://127.0.0.1";\n' > src/LocalSettings.php
