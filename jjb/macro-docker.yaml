@@ -345,5 +345,5 @@
           --map /zuul-clonemap.yaml
           --workspace /src
           --cache-dir /srv/git
-          https://gerrit.wikimedia.org/r/p
+          https://gerrit.wikimedia.org/r
           {projects}
