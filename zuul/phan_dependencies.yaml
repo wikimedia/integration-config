@@ -489,6 +489,9 @@ LoginNotify:
   - CentralAuth
   - Echo
 
+MagicLinkAuthentication:
+  - PluggableAuth
+
 MassMessage:
   - CentralAuth
   - CodeMirror
