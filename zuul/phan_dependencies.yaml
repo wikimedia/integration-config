@@ -601,6 +601,9 @@ PageTriage:
 PageViewInfoGA:
   - PageViewInfo
 
+PluggableSSO:
+  - PluggableAuth
+
 ParserFunctions:
   - Scribunto
 
