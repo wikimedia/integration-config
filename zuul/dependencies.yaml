@@ -2812,6 +2812,7 @@ WikiLambda:
     # extras
     - CirrusSearch
     - CommunityConfiguration
+    - ConfirmEdit
     - Elastica # Dependency of CirrusSearch
 
 WikiRAG:
