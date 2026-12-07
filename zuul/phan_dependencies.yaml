@@ -706,6 +706,9 @@ SecurePoll:
   - CodeMirror
   - Flow
 
+SimpleSAMLphp:
+  - PluggableAuth
+
 SocialProfile:
   - Echo
   - SpamRegex
