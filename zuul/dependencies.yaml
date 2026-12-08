@@ -335,6 +335,7 @@ BlueSpiceDistributionConnector:
     - Workflows
     # extras transitive requirements
     - BlueSpiceSmartList
+    - HitCounters
     - VueJsPlus
     - VisualEditorPlus
 
