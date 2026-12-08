@@ -208,6 +208,9 @@
         - php83:
             composer_image: docker-registry.wikimedia.org/releng/composer-php83:8.3.37-s2
             phan_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php83:1.22.0-s17
+        - php85:
+            composer_image: docker-registry.wikimedia.org/releng/composer-php85:8.5.13-s2
+            phan_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php85:1.22.0-s16
 
     jobs:
         - mediawiki-core-phan-only-{php}
@@ -1022,10 +1025,13 @@
     packages-source: vendor
     # We only use MariaDB/MySQL
     database: mysql
-    # And only php8.3
+    # And only php8.5 (production, master) and php8.3 (still used by wmf/* CI)
     php:
         - php83:
             docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php83:1.22.0-s17
+            entrypoint: quibble-with-supervisord
+        - php85:
+            docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php85:1.22.0-s16
             entrypoint: quibble-with-supervisord
     jobs:
         - quibble-with-gated-extensions-vendor-mysql-{php}
@@ -1047,6 +1053,8 @@
             docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php81:1.22.0-s15
         - php83:
             docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php83:1.22.0-s17
+        - php85:
+            docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php85:1.22.0-s16
     jobs:
         - quibble-with-Wikibase-extensions-browser-tests-only-{packages-source}-{phpflavor}:
             database: mysql
@@ -1087,6 +1095,8 @@
     phpflavor:
         - php83:
             docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php83:1.22.0-s17
+        - php85:
+            docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php85:1.22.0-s16
     jobs:
         - quibble-with-GrowthExperiments-extensions-browser-tests-only-vendor-{phpflavor}:
             database: mysql
