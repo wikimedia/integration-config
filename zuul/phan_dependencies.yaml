@@ -968,6 +968,7 @@ WikimediaCustomizations:
   - IPReputation
   - LoginNotify
   - OATHAuth
+  - PageImages
   - PageViewInfo
   - ParserMigration
   - TestKitchen
