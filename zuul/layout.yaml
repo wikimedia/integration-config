@@ -1304,13 +1304,21 @@ jobs:
   # jobs.
   - name: quibble-for-mediawiki-core-composer-mysql-php83
     queue-name: mediawiki
+  - name: quibble-for-mediawiki-core-composer-mysql-php85
+    queue-name: mediawiki
   - name: quibble-for-mediawiki-core-vendor-mysql-php83
+    queue-name: mediawiki
+  - name: quibble-for-mediawiki-core-vendor-mysql-php85
     queue-name: mediawiki
   - name: mediawiki-node26
     queue-name: mediawiki
   - name: quibble-composer-mysql-php83
     queue-name: mediawiki
+  - name: quibble-composer-mysql-php85
+    queue-name: mediawiki
   - name: quibble-vendor-mysql-php83
+    queue-name: mediawiki
+  - name: quibble-vendor-mysql-php85
     queue-name: mediawiki
 
   # Ditto for translatewiki which has puppet modules under /puppet
@@ -1424,6 +1432,8 @@ jobs:
   # Make 'standalone' jobs run consecutively not concurrently, as they can clobber each other
   - name: quibble-vendor-mysql-php83-phpunit-standalone
     mutex: quibble-vendor-mysql-php83-phpunit-standalone
+  - name: quibble-vendor-mysql-php85-phpunit-standalone
+    mutex: quibble-vendor-mysql-php85-phpunit-standalone
 
   # Still being tested
   #
@@ -1543,10 +1553,10 @@ project-templates:
   #
   - name: extension-broken
     test:
-      - mediawiki-composer-php83
+      - mediawiki-composer-php85
       - mediawiki-node26
     gate-and-submit:
-      - mediawiki-composer-php83
+      - mediawiki-composer-php85
       - mediawiki-node26
 
     test-1_43:
@@ -1599,20 +1609,20 @@ project-templates:
   # wmf/*:   PHP 8.3     (supported & tested); not browser tests
   - name: extension-quibble
     test:
-      - quibble-vendor-mysql-php83
-      - quibble-vendor-mysql-php83-selenium
-      - mediawiki-node26
-      - mwext-phan-vendor-php83
-    php:
-      - quibble-vendor-mysql-php84
       - quibble-vendor-mysql-php85
+      - quibble-vendor-mysql-php85-selenium
+      - mediawiki-node26
+      - mwext-phan-vendor-php85
+    php:
+      - quibble-vendor-mysql-php83
+      - quibble-vendor-mysql-php84
     gate-and-submit:
       - quibble-vendor-mysql-php83
       - quibble-vendor-mysql-php84
       - quibble-vendor-mysql-php85
-      - quibble-vendor-mysql-php83-selenium
+      - quibble-vendor-mysql-php85-selenium
       - mediawiki-node26
-      - mwext-phan-vendor-php83
+      - mwext-phan-vendor-php85
     # Cache proxy trial on the changes quibble-vendor-mysql-php85 just gated.
     # T445734
     postmerge:
@@ -1704,22 +1714,22 @@ project-templates:
   # Should *not* be used for Wikimedia production.
   - name: extension-quibble-composer
     test:
-      - quibble-composer-mysql-php83
-      - quibble-composer-mysql-php83-selenium
+      - quibble-composer-mysql-php85
+      - quibble-composer-mysql-php85-selenium
       - mediawiki-node26
       # (T231966 / T226945) Disabled until verified to work with composer
-      # - mwext-phan-composer-php83
+      # - mwext-phan-composer-php85
     php:
+      - quibble-composer-mysql-php83
       - quibble-composer-mysql-php84
-      - quibble-composer-mysql-php85
     gate-and-submit:
       - quibble-composer-mysql-php83
-      - quibble-composer-mysql-php83-selenium
       - quibble-composer-mysql-php84
       - quibble-composer-mysql-php85
+      - quibble-composer-mysql-php85-selenium
       - mediawiki-node26
       # (T231966 / T226945) Disabled until verified to work with composer
-      # - mwext-phan-composer-php83
+      # - mwext-phan-composer-php85
 
     test-1_43:
       - mediawiki-node26
@@ -1858,18 +1868,18 @@ project-templates:
   # Should *not* be used for Wikimedia production without very good reason.
   - name: extension-quibble-noselenium
     test:
-      - quibble-vendor-mysql-php83
-      - mediawiki-node26
-      - mwext-phan-vendor-php83
-    php:
-      - quibble-vendor-mysql-php84
       - quibble-vendor-mysql-php85
+      - mediawiki-node26
+      - mwext-phan-vendor-php85
+    php:
+      - quibble-vendor-mysql-php83
+      - quibble-vendor-mysql-php84
     gate-and-submit:
       - quibble-vendor-mysql-php83
       - quibble-vendor-mysql-php84
       - quibble-vendor-mysql-php85
       - mediawiki-node26
-      - mwext-phan-vendor-php83
+      - mwext-phan-vendor-php85
     # Cache proxy trial, see extension-quibble.  T445734
     postmerge:
       - quibble-vendor-mysql-php85-cache-proxy-non-voting
@@ -1951,20 +1961,20 @@ project-templates:
   # Should *not* be used for Wikimedia production.
   - name: extension-quibble-composer-noselenium
     test:
-      - quibble-composer-mysql-php83
+      - quibble-composer-mysql-php85
       - mediawiki-node26
       # (T226945) Disabled until verified to work with composer
-      # - mwext-phan-composer-php83
+      # - mwext-phan-composer-php85
     php:
+      - quibble-composer-mysql-php83
       - quibble-composer-mysql-php84
-      - quibble-composer-mysql-php85
     gate-and-submit:
       - quibble-composer-mysql-php83
       - quibble-composer-mysql-php84
       - quibble-composer-mysql-php85
       - mediawiki-node26
       # (T226945) Disabled until verified to work with composer
-      # - mwext-phan-composer-php83
+      # - mwext-phan-composer-php85
 
     test-1_43:
       - quibble-composer-mysql-php81
@@ -2035,8 +2045,9 @@ project-templates:
   # Special job template that runs the "standalone" jobs - T225068
   - name: extension-quibble-only-standalone
     test:
-      - quibble-vendor-mysql-php83-phpunit-standalone
+      - quibble-vendor-mysql-php85-phpunit-standalone
     php:
+      - quibble-vendor-mysql-php83-phpunit-standalone
       - quibble-vendor-mysql-php84-phpunit-standalone
     gate-and-submit:
       - quibble-vendor-mysql-php83-phpunit-standalone
@@ -2062,9 +2073,9 @@ project-templates:
   # Special job template that runs the "apitests" job for test and gate
   - name: extension-apitests
     test:
-      - quibble-apitests-only-vendor-php83
+      - quibble-apitests-only-vendor-php85
     gate-and-submit:
-      - quibble-apitests-only-vendor-php83
+      - quibble-apitests-only-vendor-php85
     test-wmf:
       - quibble-apitests-only-vendor-php83
     gate-and-submit-wmf:
@@ -2100,9 +2111,9 @@ project-templates:
 
   - name: wikibase-selenium-gate
     test:
-      - quibble-with-Wikibase-extensions-browser-tests-only-vendor-php83
+      - quibble-with-Wikibase-extensions-browser-tests-only-vendor-php85
     gate-and-submit:
-      - quibble-with-Wikibase-extensions-browser-tests-only-vendor-php83
+      - quibble-with-Wikibase-extensions-browser-tests-only-vendor-php85
     test-1_43:
       - quibble-with-Wikibase-extensions-browser-tests-only-composer-php81
     gate-and-submit-1_43:
@@ -2122,7 +2133,7 @@ project-templates:
 
   - name: growth-experiments-selenium-gate
     test: &growth-experiments-selenium-gate_jobs
-      - quibble-with-GrowthExperiments-extensions-browser-tests-only-vendor-php83
+      - quibble-with-GrowthExperiments-extensions-browser-tests-only-vendor-php85
     gate-and-submit: *growth-experiments-selenium-gate_jobs
 
   - name: extension-coverage
@@ -2641,8 +2652,8 @@ projects:
     template:
       - name: node26-rundoc
     test:
-      - api-testing-mysql-php83
-      - api-testing-sqlite-php83
+      - api-testing-mysql-php85
+      - api-testing-sqlite-php85
     gate-and-submit:
       - api-testing-mysql-php83
       - api-testing-sqlite-php83
@@ -2794,40 +2805,40 @@ projects:
       - name: wikibase-selenium-gate
       - name: growth-experiments-selenium-gate
     test:
-      - quibble-for-mediawiki-core-vendor-mysql-php83
-      - quibble-for-mediawiki-core-composertest-only-php83
-      - quibble-for-mediawiki-core-browser-tests-only-vendor-mysql-php83
-      - quibble-apitests-only-vendor-php83
-      - mediawiki-core-phan-only-php83
+      - quibble-for-mediawiki-core-vendor-mysql-php85
+      - quibble-for-mediawiki-core-composertest-only-php85
+      - quibble-for-mediawiki-core-browser-tests-only-vendor-mysql-php85
+      - quibble-apitests-only-vendor-php85
+      - mediawiki-core-phan-only-php85
     php:
       # This is the diff between the optimised test-pipeline and the gate.
       #
       # The main quibble job that runs PHPUnit tests is:
-      #   quibble-for-mediawiki-core-vendor-mysql-php83
+      #   quibble-for-mediawiki-core-vendor-mysql-php85
       #
       # Alternate deps (composer instead of vendor)
-      - quibble-for-mediawiki-core-composer-mysql-php83
+      - quibble-for-mediawiki-core-composer-mysql-php85
       # Alternate db backends
-      - quibble-for-mediawiki-core-vendor-sqlite-php83
-      - quibble-for-mediawiki-core-vendor-postgres-php83
+      - quibble-for-mediawiki-core-vendor-sqlite-php85
+      - quibble-for-mediawiki-core-vendor-postgres-php85
       # Alternate php versions
+      - quibble-for-mediawiki-core-vendor-mysql-php83
       - quibble-for-mediawiki-core-vendor-mysql-php84
-      - quibble-for-mediawiki-core-vendor-mysql-php85
       # Standalone run for core-only changes
-      - quibble-vendor-mysql-php83-phpunit-standalone
+      - quibble-vendor-mysql-php85-phpunit-standalone
     gate-and-submit:
-      - quibble-for-mediawiki-core-composer-mysql-php83
+      - quibble-for-mediawiki-core-composer-mysql-php85
       - quibble-for-mediawiki-core-vendor-mysql-php83
       - quibble-for-mediawiki-core-vendor-mysql-php84
       - quibble-for-mediawiki-core-vendor-mysql-php85
-      - quibble-for-mediawiki-core-composertest-only-php83
-      - quibble-for-mediawiki-core-browser-tests-only-vendor-mysql-php83
-      - quibble-apitests-only-vendor-php83
-      - quibble-for-mediawiki-core-vendor-sqlite-php83
-      - quibble-for-mediawiki-core-vendor-postgres-php83
-      - mediawiki-core-phan-only-php83
+      - quibble-for-mediawiki-core-composertest-only-php85
+      - quibble-for-mediawiki-core-browser-tests-only-vendor-mysql-php85
+      - quibble-apitests-only-vendor-php85
+      - quibble-for-mediawiki-core-vendor-sqlite-php85
+      - quibble-for-mediawiki-core-vendor-postgres-php85
+      - mediawiki-core-phan-only-php85
       # Standalone run for core-only changes
-      - quibble-vendor-mysql-php83-phpunit-standalone
+      - quibble-vendor-mysql-php85-phpunit-standalone
 
     test-1_43:
       - quibble-for-mediawiki-core-composer-mysql-php81
@@ -2957,15 +2968,15 @@ projects:
       - name: extension-apitests
       - name: growth-experiments-selenium-gate
     test:
-      - mediawiki-composer-php83
-      - quibble-for-mediawiki-core-vendor-mysql-php83
-      # Can't use the wikibase-selenium-gate template as we don't have CI on release branches
-      - quibble-with-Wikibase-extensions-browser-tests-only-vendor-php83
-    php:
-      - mediawiki-composer-php84
       - mediawiki-composer-php85
-      - quibble-for-mediawiki-core-vendor-mysql-php84
       - quibble-for-mediawiki-core-vendor-mysql-php85
+      # Can't use the wikibase-selenium-gate template as we don't have CI on release branches
+      - quibble-with-Wikibase-extensions-browser-tests-only-vendor-php85
+    php:
+      - mediawiki-composer-php83
+      - mediawiki-composer-php84
+      - quibble-for-mediawiki-core-vendor-mysql-php83
+      - quibble-for-mediawiki-core-vendor-mysql-php84
     gate-and-submit:
       - mediawiki-composer-php83
       - mediawiki-composer-php84
@@ -2974,7 +2985,7 @@ projects:
       - quibble-for-mediawiki-core-vendor-mysql-php84
       - quibble-for-mediawiki-core-vendor-mysql-php85
       # Can't use the wikibase-selenium-gate template as we don't have CI on release branches
-      - quibble-with-Wikibase-extensions-browser-tests-only-vendor-php83
+      - quibble-with-Wikibase-extensions-browser-tests-only-vendor-php85
     experimental:
       # Not-yet-supported language runtimes
       - mediawiki-composer-php86
@@ -4287,9 +4298,9 @@ projects:
       - name: extension-codehealth
       - name: extension-coverage
     test:
-      - quibble-with-WikibaseClient-extensions-tests-php83
+      - quibble-with-WikibaseClient-extensions-tests-php85
     gate-and-submit:
-      - quibble-with-WikibaseClient-extensions-tests-php83
+      - quibble-with-WikibaseClient-extensions-tests-php85
 
   - name: mediawiki/extensions/EventBus
     template:
@@ -5240,11 +5251,11 @@ projects:
       - name: extension-apitests
       - name: wikibase-selenium-gate
     test:
-      - quibble-with-WikibaseClient-extensions-tests-php83
-      - quibble-with-WikibaseRepository-extensions-tests-php83
-    gate-and-submit: &mediawiki-extensions-wikibase-gate-and-submit
-      - quibble-with-WikibaseClient-extensions-tests-php83
-      - quibble-with-WikibaseRepository-extensions-tests-php83
+      - quibble-with-WikibaseClient-extensions-tests-php85
+      - quibble-with-WikibaseRepository-extensions-tests-php85
+    gate-and-submit:
+      - quibble-with-WikibaseClient-extensions-tests-php85
+      - quibble-with-WikibaseRepository-extensions-tests-php85
     test-1_43:
       - quibble-with-WikibaseClient-extensions-tests-php81
       - quibble-with-WikibaseRepository-extensions-tests-php81
@@ -5273,7 +5284,9 @@ projects:
     gate-and-submit-1_47:
       - quibble-with-WikibaseClient-extensions-tests-php83
       - quibble-with-WikibaseRepository-extensions-tests-php83
-    gate-and-submit-wmf: *mediawiki-extensions-wikibase-gate-and-submit
+    gate-and-submit-wmf:
+      - quibble-with-WikibaseClient-extensions-tests-php83
+      - quibble-with-WikibaseRepository-extensions-tests-php83
     postmerge:
       - mwext-doxygen-publish
     experimental:
@@ -5371,13 +5384,13 @@ projects:
       # Special Catalyst helm test runner for WikiLambda end-to-end system check
       - wikilambda-catalyst-end-to-end
       # Using the job directly, not via template, as it won't pass on REL branches -- JDF 2025-01-07
-      - quibble-vendor-mysql-php83-phpunit-standalone
+      - quibble-vendor-mysql-php85-phpunit-standalone
     gate-and-submit:
       # Special Catalyst helm test runner for WikiLambda end-to-end system check
       # Disabled on gate-and-submit for now -- JDF 2026-08-20
       # - wikilambda-catalyst-end-to-end
       # Using the job directly, not via template, as it won't pass on REL branches -- JDF 2025-01-07
-      - quibble-vendor-mysql-php83-phpunit-standalone
+      - quibble-vendor-mysql-php85-phpunit-standalone
     postmerge:
       - mwext-doxygen-publish
       # NOTE: This is the 'wrong' publisher, but there's no JS extension
@@ -8472,8 +8485,8 @@ projects:
       - name: extension-apitests
       - name: commit-message-validator
     test:
-      - parsoidsvc-composer-package-php83
-      - quibble-composer-mysql-php83
+      - parsoidsvc-composer-package-php85
+      - quibble-composer-mysql-php85
     gate-and-submit:
       - parsoidsvc-composer-package-php83
       - quibble-composer-mysql-php83
@@ -8491,7 +8504,7 @@ projects:
       - quibble-composer-mysql-php86-non-voting
     postmerge:
       - parsoidsvc-doxygen-publish
-      - phpunit-coverage-php83-publish
+      - phpunit-coverage-php85-publish
 
   - name: mediawiki/services/parsoid/testreduce
     template:

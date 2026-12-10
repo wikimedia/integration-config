@@ -247,13 +247,13 @@ class TestZuulScheduler(unittest.TestCase):
             % (name, pipeline)
         )
 
-    def assertProjectHasVotingPHP83(self, name, definition, pipeline):
+    def assertProjectHasVotingPHP85(self, name, definition, pipeline):
         if pipeline != 'gate-and-submit':
             return
         self.assertTrue(
             any([job for job in definition
-                 if 'quibble' in job and 'php83' in job]),
-            'Project %s pipeline %s must have quibble job for PHP 8.3'
+                 if 'quibble' in job and 'php85' in job]),
+            'Project %s pipeline %s must have quibble job for PHP 8.5'
             % (name, pipeline)
             )
 
@@ -281,7 +281,7 @@ class TestZuulScheduler(unittest.TestCase):
             r'mediawiki/core$': [
                 self.assertProjectHasComposerValidate,
                 self.assertProjectHasPhplint,
-                self.assertProjectHasVotingPHP83,
+                self.assertProjectHasVotingPHP85,
                 self.assertProjectHasI18nChecker,
             ],
             r'mediawiki/extensions/\w+$': [
@@ -994,7 +994,7 @@ class TestZuulScheduler(unittest.TestCase):
             # wikibase-selenium-gate job template.
             for (ext_name, pipelines) in self.getProjectsDefs().iteritems()
             if ext_name.startswith('mediawiki/')
-            and 'quibble-with-Wikibase-extensions-browser-tests-only-vendor-php83' \
+            and 'quibble-with-Wikibase-extensions-browser-tests-only-vendor-php85' \
                 in pipelines.get('test', {})
         ])
 
@@ -1033,7 +1033,7 @@ class TestZuulScheduler(unittest.TestCase):
             # growth-experiments-selenium-gate job template.
             for (ext_name, pipelines) in self.getProjectsDefs().iteritems()
             if ext_name.startswith('mediawiki/')
-            and 'quibble-with-GrowthExperiments-extensions-browser-tests-only-vendor-php83' \
+            and 'quibble-with-GrowthExperiments-extensions-browser-tests-only-vendor-php85' \
                 in pipelines.get('test', {})
         ])
 
@@ -1211,32 +1211,32 @@ class TestZuulScheduler(unittest.TestCase):
 
     def test_mwcore_master_branch_has_expected_values(self):
         expected_test = {
-            'mediawiki-core-phan-only-php83': True,
-            'quibble-for-mediawiki-core-vendor-mysql-php83': True,
-            'quibble-for-mediawiki-core-composertest-only-php83': True,
-            'quibble-apitests-only-vendor-php83': True,
-            'quibble-for-mediawiki-core-browser-tests-only-vendor-mysql-php83': True,
-            'quibble-with-Wikibase-extensions-browser-tests-only-vendor-php83': True,
-            'quibble-with-GrowthExperiments-extensions-browser-tests-only-vendor-php83': True,
+            'mediawiki-core-phan-only-php85': True,
+            'quibble-for-mediawiki-core-vendor-mysql-php85': True,
+            'quibble-for-mediawiki-core-composertest-only-php85': True,
+            'quibble-apitests-only-vendor-php85': True,
+            'quibble-for-mediawiki-core-browser-tests-only-vendor-mysql-php85': True,
+            'quibble-with-Wikibase-extensions-browser-tests-only-vendor-php85': True,
+            'quibble-with-GrowthExperiments-extensions-browser-tests-only-vendor-php85': True,
             'quibble-with-gated-extensions-vendor-mysql-php83': True,
             'quibble-with-gated-extensions-selenium-php83': True,
             'mediawiki-node26': True,
         }
         expected_gate = {
-            'mediawiki-core-phan-only-php83': True,
-            'quibble-for-mediawiki-core-composer-mysql-php83': True,
+            'mediawiki-core-phan-only-php85': True,
+            'quibble-for-mediawiki-core-composer-mysql-php85': True,
             'quibble-for-mediawiki-core-vendor-mysql-php83': True,
             'quibble-for-mediawiki-core-vendor-mysql-php84': True,
             'quibble-for-mediawiki-core-vendor-mysql-php85': True,
-            'quibble-for-mediawiki-core-composertest-only-php83': True,
-            'quibble-apitests-only-vendor-php83': True,
-            'quibble-for-mediawiki-core-browser-tests-only-vendor-mysql-php83': True,
-            'quibble-for-mediawiki-core-vendor-sqlite-php83': True,
-            'quibble-for-mediawiki-core-vendor-postgres-php83': True,
+            'quibble-for-mediawiki-core-composertest-only-php85': True,
+            'quibble-apitests-only-vendor-php85': True,
+            'quibble-for-mediawiki-core-browser-tests-only-vendor-mysql-php85': True,
+            'quibble-for-mediawiki-core-vendor-sqlite-php85': True,
+            'quibble-for-mediawiki-core-vendor-postgres-php85': True,
             'mediawiki-node26': True,
-            'quibble-with-Wikibase-extensions-browser-tests-only-vendor-php83': True,
-            'quibble-with-GrowthExperiments-extensions-browser-tests-only-vendor-php83': True,
-            'quibble-vendor-mysql-php83-phpunit-standalone': True,
+            'quibble-with-Wikibase-extensions-browser-tests-only-vendor-php85': True,
+            'quibble-with-GrowthExperiments-extensions-browser-tests-only-vendor-php85': True,
+            'quibble-vendor-mysql-php85-phpunit-standalone': True,
             'quibble-with-gated-extensions-vendor-mysql-php83': True,
             'quibble-with-gated-extensions-selenium-php83': True,
         }
