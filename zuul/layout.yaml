@@ -9017,6 +9017,12 @@ projects:
     postmerge:
       - trigger-codesearch-pipeline-publish
 
+  - name: codesearch-config
+    test:
+      - noop
+    gate-and-submit:
+      - noop
+
   - name: labs/countervandalism/cvn-api
     template:
       - name: composer-test-php83-to-php85
