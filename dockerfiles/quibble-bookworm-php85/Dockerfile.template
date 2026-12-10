@@ -33,6 +33,8 @@ php8.5-uuid
 php8.5-xdebug
 php8.5-xml
 php8.5-zip
+php8.5-luasandbox
+php8.5-wikidiff2
 {%- endset -%}
 
 RUN {{ mediawiki_deps | apt_install }} \
