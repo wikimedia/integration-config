@@ -43,7 +43,7 @@ MEDIAWIKI_VERSIONS = {
     },
     'Fundraising 1.43': {
         'branch': 'fundraising/REL1_43',
-        'pipeline-suffix': 'fundraising',
+        'pipeline-suffix': 'fundraising-1_43',
     },
     'Release 1.43': {
         'branch': 'REL1_43',
@@ -1116,7 +1116,7 @@ class TestZuulScheduler(unittest.TestCase):
 
             # Map some other more specific pipelines
             if pipeline.name.startswith('test-'):
-                # eg 'test-prio', 'test-fundraising'
+                # eg 'test-prio', 'test-fundraising-1_43'
                 tag_suffix = 'test'
             elif pipeline.name.startswith('gate-and-submit-'):
                 tag_suffix = 'gate-and-submit'
@@ -1309,7 +1309,7 @@ class TestZuulScheduler(unittest.TestCase):
             change = zuul.model.Change('mediawiki/core')
             change.branch = config['branch']
 
-            if config['pipeline-suffix'] in ['wmf', 'fundraising']:
+            if not config['branch'].startswith('REL'):
                 # Ignore special branches, this is just for release branches
                 continue
 

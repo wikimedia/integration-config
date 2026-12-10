@@ -697,17 +697,17 @@ pipelines:
           branch: wmf/(\d\.\d{2}\.\d-wmf\.\d{1,2}|branch_cut_pretest|next)
 
   - !!merge : *test_pipeline
-    name: test-fundraising
+    name: test-fundraising-1_43
     description: >
-      Variation of the "test" pipeline reserved for fundraising/REL* branches.
+      Variation of the "test" pipeline reserved for the fundraising/REL1_43 branch.
     trigger:
       gerrit:
         - !!merge : *test-event-patchset-created
-          branch: ^fundraising/REL
+          branch: ^fundraising/REL1_43$
         - !!merge : *test-event-comment-recheck
-          branch: ^fundraising/REL
+          branch: ^fundraising/REL1_43$
         - !!merge : *test-event-plus-one
-          branch: ^fundraising/REL
+          branch: ^fundraising/REL1_43$
 
   - !!merge : *test_pipeline
     name: test-1_43
@@ -959,13 +959,13 @@ pipelines:
   # Separate gate for fundraising@REL* branches
   # Saves us from having to set the branch filter on jobs
   - !!merge : *gate_and_submit_pipeline
-    name: gate-and-submit-fundraising
+    name: gate-and-submit-fundraising-1_43
     description: >
-      Variation of the "gate-and-submit" pipeline reserved for fundraising/REL* branches.
+      Variation of the "gate-and-submit" pipeline reserved for the fundraising/REL1_43 branch.
     trigger:
       gerrit:
         - !!merge : *gate-and-submit-comment-added
-          branch: ^fundraising/REL
+          branch: ^fundraising/REL1_43$
 
   - !!merge : *gate_and_submit_pipeline
     name: gate-and-submit-1_43
@@ -2930,11 +2930,11 @@ projects:
       - quibble-apitests-only-vendor-php83
       - mediawiki-core-phan-only-php83
 
-    test-fundraising:
+    test-fundraising-1_43:
       - mediawiki-composer-php82
       - mediawiki-node26
       - quibble-donationinterface-REL1_43-php82
-    gate-and-submit-fundraising:
+    gate-and-submit-fundraising-1_43:
       - mediawiki-composer-php82
       - mediawiki-node26
       - quibble-donationinterface-REL1_43-php82
@@ -2994,10 +2994,10 @@ projects:
       - quibble-for-mediawiki-core-vendor-mysql-php83
       - quibble-apitests-only-vendor-php83
 
-    test-fundraising:
+    test-fundraising-1_43:
       - mediawiki-composer-php82
       - mediawiki-node26
-    gate-and-submit-fundraising:
+    gate-and-submit-fundraising-1_43:
       - mediawiki-composer-php82
       - mediawiki-node26
 
