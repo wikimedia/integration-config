@@ -45,6 +45,10 @@ MEDIAWIKI_VERSIONS = {
         'branch': 'fundraising/REL1_43',
         'pipeline-suffix': 'fundraising-1_43',
     },
+    'Fundraising 1.47': {
+        'branch': 'fundraising/REL1_47',
+        'pipeline-suffix': 'fundraising-1_47',
+    },
     'Release 1.43': {
         'branch': 'REL1_43',
         'pipeline-suffix': '1_43',

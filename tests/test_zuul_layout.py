@@ -11,6 +11,11 @@ import yaml
 
 from test_zuul_scheduler import MEDIAWIKI_VERSIONS
 
+FUNDRAISING_BRANCH_PHP_FLAVORS = [
+    ('REL1_43', 'php82'),
+    ('REL1_47', 'php84'),
+]
+
 
 class TestZuulLayout(unittest.TestCase):
     """
@@ -296,18 +301,16 @@ class TestZuulLayout(unittest.TestCase):
                 # runs all four extensions, whereas the others currently only
                 # run themselves, so this is a non-trivial change.)
                 if project['name'] == 'mediawiki/extensions/DonationInterface':
-                    self.assertIn(
-                        'quibble-donationinterface-REL1_43-php82',
-                        project['gate-and-submit'],
-                        'Fundraising %s %s must have G&S FR job for REL1_43'
-                        % (kind, name)
-                    )
+                    job_prefix = 'quibble-donationinterface'
                 else:
+                    job_prefix = 'quibble-fundraising-%s' % name
+
+                for (branch, phpflavor) in FUNDRAISING_BRANCH_PHP_FLAVORS:
                     self.assertIn(
-                        'quibble-fundraising-%s-REL1_43-php82' % name,
+                        '%s-%s-%s' % (job_prefix, branch, phpflavor),
                         project['gate-and-submit'],
-                        'Fundraising %s %s must have FR job G&S for REL1_43'
-                        % (kind, name)
+                        'Fundraising %s %s must have FR job G&S for %s'
+                        % (kind, name, branch)
                     )
 
             except AssertionError as e:

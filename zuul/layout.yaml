@@ -710,6 +710,19 @@ pipelines:
           branch: ^fundraising/REL1_43$
 
   - !!merge : *test_pipeline
+    name: test-fundraising-1_47
+    description: >
+      Variation of the "test" pipeline reserved for the fundraising/REL1_47 branch.
+    trigger:
+      gerrit:
+        - !!merge : *test-event-patchset-created
+          branch: ^fundraising/REL1_47$
+        - !!merge : *test-event-comment-recheck
+          branch: ^fundraising/REL1_47$
+        - !!merge : *test-event-plus-one
+          branch: ^fundraising/REL1_47$
+
+  - !!merge : *test_pipeline
     name: test-1_43
     description: >
       Variation of the "test" pipeline reserved for MediaWiki 1.43
@@ -966,6 +979,15 @@ pipelines:
       gerrit:
         - !!merge : *gate-and-submit-comment-added
           branch: ^fundraising/REL1_43$
+
+  - !!merge : *gate_and_submit_pipeline
+    name: gate-and-submit-fundraising-1_47
+    description: >
+      Variation of the "gate-and-submit" pipeline reserved for the fundraising/REL1_47 branch.
+    trigger:
+      gerrit:
+        - !!merge : *gate-and-submit-comment-added
+          branch: ^fundraising/REL1_47$
 
   - !!merge : *gate_and_submit_pipeline
     name: gate-and-submit-1_43
@@ -2938,6 +2960,14 @@ projects:
       - mediawiki-composer-php82
       - mediawiki-node26
       - quibble-donationinterface-REL1_43-php82
+    test-fundraising-1_47:
+      - mediawiki-composer-php84
+      - mediawiki-node26
+      - quibble-donationinterface-REL1_47-php84
+    gate-and-submit-fundraising-1_47:
+      - mediawiki-composer-php84
+      - mediawiki-node26
+      - quibble-donationinterface-REL1_47-php84
 
     coverage:
       - mwcore-phpunit-coverage-patch
@@ -2999,6 +3029,12 @@ projects:
       - mediawiki-node26
     gate-and-submit-fundraising-1_43:
       - mediawiki-composer-php82
+      - mediawiki-node26
+    test-fundraising-1_47:
+      - mediawiki-composer-php84
+      - mediawiki-node26
+    gate-and-submit-fundraising-1_47:
+      - mediawiki-composer-php84
       - mediawiki-node26
 
 #### MediaWiki skins ###########################################
@@ -4100,11 +4136,13 @@ projects:
       - name: extension-coverage
       - name: extension-codehealth
       - name: extension-gate
-    # Special extra jobs because Fundraising uses this on PHP82/REL1_43
+    # Special extra jobs because Fundraising uses this on PHP82/REL1_43 and PHP84/REL1_47
     test:
       - quibble-fundraising-cldr-REL1_43-php82
+      - quibble-fundraising-cldr-REL1_47-php84
     gate-and-submit:
       - quibble-fundraising-cldr-REL1_43-php82
+      - quibble-fundraising-cldr-REL1_47-php84
 
   - name: mediawiki/extensions/CodeEditor
     template:
@@ -4236,12 +4274,14 @@ projects:
       - mediawiki-composer-php82
       - mediawiki-node26
       - quibble-donationinterface-REL1_43-php82
+      - quibble-donationinterface-REL1_47-php84
       - mediawiki-composer-php82
       - mwext-phan-vendor-php82
     gate-and-submit:
       - mediawiki-composer-php82
       - mediawiki-node26
       - quibble-donationinterface-REL1_43-php82
+      - quibble-donationinterface-REL1_47-php84
       - mwext-phan-vendor-php82
     experimental:
       # Jobs we want to have available for testing
@@ -4389,11 +4429,13 @@ projects:
       - name: extension-coverage
       - name: mediawiki-i18n-check
     test:
-      # Special extra jobs because Fundraising uses this on PHP82/REL1_43
+      # Special extra jobs because Fundraising uses this on PHP82/REL1_43 and PHP84/REL1_47
       - quibble-fundraising-FundraisingEmailUnsubscribe-REL1_43-php82
+      - quibble-fundraising-FundraisingEmailUnsubscribe-REL1_47-php84
     gate-and-submit:
-      # Special extra jobs because Fundraising uses this on PHP82/REL1_43
+      # Special extra jobs because Fundraising uses this on PHP82/REL1_43 and PHP84/REL1_47
       - quibble-fundraising-FundraisingEmailUnsubscribe-REL1_43-php82
+      - quibble-fundraising-FundraisingEmailUnsubscribe-REL1_47-php84
 
   - name: mediawiki/extensions/FundraisingTranslateWorkflow
     template:
