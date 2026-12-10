@@ -127,7 +127,7 @@
                 - php83:
                     docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php83:1.22.0-s17
                 - php85:
-                    docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php85:1.22.0-s16
+                    docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php85:1.22.0-s17
             type:
                 - defaults:
                     quibble_args: >-
