@@ -165,25 +165,25 @@
     name: phan-jobs
     php:
         - php82:
-            setup_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php82:1.22.0-s14
+            setup_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php82:1.22.0-s15
             composer_image: docker-registry.wikimedia.org/releng/composer-php82:8.2.35-s6
-            phan_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php82:1.22.0-s14
+            phan_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php82:1.22.0-s15
         - php83:
-            setup_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php83:1.22.0-s16
+            setup_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php83:1.22.0-s17
             composer_image: docker-registry.wikimedia.org/releng/composer-php83:8.3.37-s2
-            phan_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php83:1.22.0-s16
+            phan_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php83:1.22.0-s17
         - php84:
-            setup_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php84:1.22.0-s14
+            setup_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php84:1.22.0-s15
             composer_image: docker-registry.wikimedia.org/releng/composer-php84:8.4.27-s6
-            phan_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php84:1.22.0-s14
+            phan_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php84:1.22.0-s15
         - php85:
-            setup_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php85:1.22.0-s15
+            setup_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php85:1.22.0-s16
             composer_image: docker-registry.wikimedia.org/releng/composer-php85:8.5.13-s2
-            phan_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php85:1.22.0-s15
+            phan_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php85:1.22.0-s16
         - php86:
-            setup_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php86:1.22.0-s1
+            setup_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php86:1.22.0-s2
             composer_image: docker-registry.wikimedia.org/releng/composer-php86:8.6.0-s1
-            phan_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php86:1.22.0-s1
+            phan_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php86:1.22.0-s2
     packages-source:
         - composer
         - vendor
@@ -228,7 +228,7 @@
                   bash tests/catalyst/run.sh "$MW_SERVER";
                   else echo "No tests/catalyst/run.sh in this checkout; skipping (suites are opt-in)."; fi'
           - docker-run-with-log-cache-src: &wikilambda-catalyst-docker-test
-                image: docker-registry.wikimedia.org/releng/node26-test-browser:26.13.1-s1
+                image: docker-registry.wikimedia.org/releng/node26-test-browser:26.13.1-s2
                 environment:
                     MEDIAWIKI_USER: 'Admin'
                     MEDIAWIKI_PASSWORD: 'dockerpass'

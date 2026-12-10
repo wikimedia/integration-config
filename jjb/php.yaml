@@ -95,6 +95,6 @@
     php:
      - php83:
          composer_image: docker-registry.wikimedia.org/releng/composer-php83:8.3.37-s2
-         phan_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php83:1.22.0-s16
+         phan_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php83:1.22.0-s17
     jobs:
       - 'phan-{php}'
