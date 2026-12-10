@@ -963,7 +963,7 @@ class TestZuulScheduler(unittest.TestCase):
             for (ext_name, pipelines) in self.getProjectsDefs().iteritems()
             if (ext_name.startswith('mediawiki/extensions/')
                 or ext_name.startswith('mediawiki/services/'))
-            and 'quibble-with-gated-extensions-vendor-mysql-php83'
+            and 'quibble-with-gated-extensions-vendor-mysql-php85'
                 in pipelines.get('test', {})
         ])
 
@@ -1218,8 +1218,8 @@ class TestZuulScheduler(unittest.TestCase):
             'quibble-for-mediawiki-core-browser-tests-only-vendor-mysql-php85': True,
             'quibble-with-Wikibase-extensions-browser-tests-only-vendor-php85': True,
             'quibble-with-GrowthExperiments-extensions-browser-tests-only-vendor-php85': True,
-            'quibble-with-gated-extensions-vendor-mysql-php83': True,
-            'quibble-with-gated-extensions-selenium-php83': True,
+            'quibble-with-gated-extensions-vendor-mysql-php85': True,
+            'quibble-with-gated-extensions-selenium-php85': True,
             'mediawiki-node26': True,
         }
         expected_gate = {
@@ -1237,8 +1237,8 @@ class TestZuulScheduler(unittest.TestCase):
             'quibble-with-Wikibase-extensions-browser-tests-only-vendor-php85': True,
             'quibble-with-GrowthExperiments-extensions-browser-tests-only-vendor-php85': True,
             'quibble-vendor-mysql-php85-phpunit-standalone': True,
-            'quibble-with-gated-extensions-vendor-mysql-php83': True,
-            'quibble-with-gated-extensions-selenium-php83': True,
+            'quibble-with-gated-extensions-vendor-mysql-php85': True,
+            'quibble-with-gated-extensions-selenium-php85': True,
         }
 
         change = zuul.model.Change('mediawiki/core')
@@ -1345,7 +1345,7 @@ class TestZuulScheduler(unittest.TestCase):
         repo = 'mediawiki/extensions/CirrusSearch'
         release_job = self.getJob(
             repo, 'test',
-            'quibble-with-gated-extensions-vendor-mysql-php83')
+            'quibble-with-gated-extensions-vendor-mysql-php85')
 
         change = zuul.model.Change(repo)
 

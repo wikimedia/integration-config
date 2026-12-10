@@ -1459,7 +1459,7 @@ jobs:
       - '^jjb/.*'
       - '^tox.ini$'
 
-  - name: operations-mw-config-php83-composer-diffConfig
+  - name: operations-mw-config-php85-composer-diffConfig
     voting: false
     # Note that the results are the other way around because we're using `git diff --exit-code`.
     success-message: 'FAILURE No change detected against the current configuration.'
@@ -2088,13 +2088,13 @@ project-templates:
     # For master
     test:
       - mediawiki-node26
-      - quibble-with-gated-extensions-vendor-mysql-php83
-      - quibble-with-gated-extensions-selenium-php83
+      - quibble-with-gated-extensions-vendor-mysql-php85
+      - quibble-with-gated-extensions-selenium-php85
     gate-and-submit:
       - mediawiki-node26
-      # Only triggered on master; jobs to track Wikimedia production on PHP 8.3
-      - quibble-with-gated-extensions-vendor-mysql-php83
-      - quibble-with-gated-extensions-selenium-php83
+      # Only triggered on master; jobs to track Wikimedia production on PHP 8.5
+      - quibble-with-gated-extensions-vendor-mysql-php85
+      - quibble-with-gated-extensions-selenium-php85
 
     # For wmf branches
     test-wmf:
@@ -2593,18 +2593,18 @@ projects:
   - name: integration/quibble
     test:
       - integration-quibble-tox:
-        - integration-quibble-fullrun-defaults-php83
-        - integration-quibble-fullrun-opensearch-php83
-        - integration-quibble-fullrun-sqlite-php83
-        - integration-quibble-fullrun-extensions-php83
-        - integration-quibble-fullrun-extensions-phpunit-php83
+        - integration-quibble-fullrun-defaults-php85
+        - integration-quibble-fullrun-opensearch-php85
+        - integration-quibble-fullrun-sqlite-php85
+        - integration-quibble-fullrun-extensions-php85
+        - integration-quibble-fullrun-extensions-phpunit-php85
     gate-and-submit:
       - integration-quibble-tox:
-        - integration-quibble-fullrun-defaults-php83
-        - integration-quibble-fullrun-opensearch-php83
-        - integration-quibble-fullrun-sqlite-php83
-        - integration-quibble-fullrun-extensions-php83
-        - integration-quibble-fullrun-extensions-phpunit-php83
+        - integration-quibble-fullrun-defaults-php85
+        - integration-quibble-fullrun-opensearch-php85
+        - integration-quibble-fullrun-sqlite-php85
+        - integration-quibble-fullrun-extensions-php85
+        - integration-quibble-fullrun-extensions-phpunit-php85
     postmerge:
       - integration-quibble-tox-coverage-publish
       - integration-quibble-tox-publish
@@ -3635,24 +3635,21 @@ projects:
 
   - name: operations/mediawiki-config
     test-prio:
-      - operations-mw-config-php83-composer-lint
-      - operations-mw-config-php83-composer-test
-      - operations-mw-config-php83-composer-diffConfig
+      - operations-mw-config-php85-composer-lint
+      - operations-mw-config-php85-composer-test
+      - operations-mw-config-php85-composer-diffConfig
       - operations-mw-config-tox
     gate-and-submit:
-      - operations-mw-config-php83-composer-lint
-      - operations-mw-config-php83-composer-test
+      - operations-mw-config-php85-composer-lint
+      - operations-mw-config-php85-composer-test
       # Not allowed whilst non-voting:
-      # - operations-mw-config-php83-composer-diffConfig
+      # - operations-mw-config-php85-composer-diffConfig
       - operations-mw-config-tox
     experimental:
       # Jobs we want to have available for testing
       - operations-mw-config-php84-composer-lint
       - operations-mw-config-php84-composer-test
       - operations-mw-config-php84-composer-diffConfig
-      - operations-mw-config-php85-composer-lint
-      - operations-mw-config-php85-composer-test
-      - operations-mw-config-php85-composer-diffConfig
       - operations-mw-config-php86-composer-lint
       - operations-mw-config-php86-composer-test
       - operations-mw-config-php86-composer-diffConfig
@@ -8496,8 +8493,8 @@ projects:
       - quibble-composer-mysql-php85
     experimental:
       # These are the jobs which would be added by the extension-gate template
-      - quibble-with-gated-extensions-vendor-mysql-php83
-      - quibble-with-gated-extensions-selenium-php83
+      - quibble-with-gated-extensions-vendor-mysql-php85
+      - quibble-with-gated-extensions-selenium-php85
       # Not-yet-supported language runtimes
       # TODO (T446675): Get this passing on PHP 8.6
       - parsoidsvc-composer-package-php86
