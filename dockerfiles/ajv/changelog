@@ -1,3 +1,10 @@
+ajv (0.4.1-s12) wikimedia; urgency=high
+
+   Refresh for update in parent image node26:
+   Update Node to 26.15.0
+
+ -- James D. Forrester <jforrester@wikimedia.org>  Thu, 10 Dec 2026 09:16:13 +0000
+
 ajv (0.4.1-s11) wikimedia; urgency=high
 
    Refresh for update in parent image node26:
