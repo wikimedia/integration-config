@@ -210,7 +210,7 @@
             phan_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php83:1.22.0-s17
         - php85:
             composer_image: docker-registry.wikimedia.org/releng/composer-php85:8.5.13-s2
-            phan_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php85:1.22.0-s16
+            phan_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php85:1.22.0-s15
 
     jobs:
         - mediawiki-core-phan-only-{php}
@@ -937,7 +937,7 @@
             docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php84:1.22.0-s15
         - &quibble_php85
           php85:
-            docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php85:1.22.0-s16
+            docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php85:1.22.0-s15
           php86:
             docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php86:1.22.0-s2
     jobs:
@@ -1010,7 +1010,7 @@
         - php84:
             docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php84:1.22.0-s15
         - php85:
-            docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php85:1.22.0-s16
+            docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php85:1.22.0-s15
         - php86:
             docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php86:1.22.0-s2
     jobs:
@@ -1031,7 +1031,7 @@
             docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php83:1.22.0-s17
             entrypoint: quibble-with-supervisord
         - php85:
-            docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php85:1.22.0-s16
+            docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php85:1.22.0-s15
             entrypoint: quibble-with-supervisord
     jobs:
         - quibble-with-gated-extensions-vendor-mysql-{php}
@@ -1054,7 +1054,7 @@
         - php83:
             docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php83:1.22.0-s17
         - php85:
-            docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php85:1.22.0-s16
+            docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php85:1.22.0-s15
     jobs:
         - quibble-with-Wikibase-extensions-browser-tests-only-{packages-source}-{phpflavor}:
             database: mysql
@@ -1096,7 +1096,7 @@
         - php83:
             docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php83:1.22.0-s17
         - php85:
-            docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php85:1.22.0-s16
+            docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php85:1.22.0-s15
     jobs:
         - quibble-with-GrowthExperiments-extensions-browser-tests-only-vendor-{phpflavor}:
             database: mysql
@@ -1120,7 +1120,7 @@
                 - php83:
                     docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php83:1.22.0-s17
                 - php85:
-                    docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php85:1.22.0-s16
+                    docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php85:1.22.0-s15
             packages-source: vendor
             database:
                 - mysql

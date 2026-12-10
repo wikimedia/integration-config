@@ -177,9 +177,9 @@
             composer_image: docker-registry.wikimedia.org/releng/composer-php84:8.4.27-s6
             phan_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php84:1.22.0-s15
         - php85:
-            setup_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php85:1.22.0-s16
+            setup_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php85:1.22.0-s15
             composer_image: docker-registry.wikimedia.org/releng/composer-php85:8.5.13-s2
-            phan_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php85:1.22.0-s16
+            phan_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php85:1.22.0-s15
         - php86:
             setup_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php86:1.22.0-s2
             composer_image: docker-registry.wikimedia.org/releng/composer-php86:8.6.0-s1
