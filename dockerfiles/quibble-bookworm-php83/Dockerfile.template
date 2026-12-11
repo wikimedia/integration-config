@@ -12,7 +12,6 @@ COPY wikimedia-php83.list /etc/apt/sources.list.d/wikimedia-php83.list
 #############################
 #  Debian packages we need  #
 #############################
-# Note that php8.3-luasandbox is provided by Wikimedia's apt, but not for other PHP versions.
 {% set mediawiki_deps|replace('\n', ' ') -%}
 php8.3-apcu
 php8.3-bcmath
@@ -35,8 +34,6 @@ php8.3-xdebug
 php8.3-xml
 php8.3-zip
 php8.3-wikidiff2
-
-php8.3-luasandbox
 {%- endset -%}
 
 RUN {{ mediawiki_deps | apt_install }} \

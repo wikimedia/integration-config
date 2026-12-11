@@ -1,3 +1,9 @@
+quibble-bookworm-php83 (1.22.0-s18) wikimedia; urgency=high
+
+   (T447967) Drop luasandbox, not actively packaged
+
+ -- James D. Forrester <jforrester@wikimedia.org>  Fri, 11 Dec 2026 11:00:22 +0000
+
 quibble-bookworm-php83 (1.22.0-s17) wikimedia; urgency=high
 
    Refresh for update in parent image node26:
