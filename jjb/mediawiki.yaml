@@ -207,7 +207,7 @@
             phan_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php81:1.22.0-s15
         - php83:
             composer_image: docker-registry.wikimedia.org/releng/composer-php83:8.3.37-s2
-            phan_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php83:1.22.0-s17
+            phan_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php83:1.22.0-s18
         - php85:
             composer_image: docker-registry.wikimedia.org/releng/composer-php85:8.5.13-s2
             phan_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php85:1.22.0-s17
@@ -470,7 +470,7 @@
 - job-template: &job_quibble_requires_only
     !!merge : *job_quibble
     name: 'quibble-requires-only-{packages-source}'
-    docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php83:1.22.0-s17
+    docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php83:1.22.0-s18
     entrypoint: quibble-with-supervisord
     environment:
         # Since we use --resolve-requires, unset dependencies that
@@ -932,7 +932,7 @@
             docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php82:1.22.0-s15
         - &quibble_php83
           php83:
-            docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php83:1.22.0-s17
+            docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php83:1.22.0-s18
         - php84:
             docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php84:1.22.0-s15
         - &quibble_php85
@@ -1028,7 +1028,7 @@
     # And only php8.5 (production, master) and php8.3 (still used by wmf/* CI)
     php:
         - php83:
-            docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php83:1.22.0-s17
+            docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php83:1.22.0-s18
             entrypoint: quibble-with-supervisord
         - php85:
             docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php85:1.22.0-s17
@@ -1052,7 +1052,7 @@
         - php81:
             docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php81:1.22.0-s15
         - php83:
-            docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php83:1.22.0-s17
+            docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php83:1.22.0-s18
         - php85:
             docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php85:1.22.0-s17
     jobs:
@@ -1094,7 +1094,7 @@
     entrypoint: quibble-with-supervisord
     phpflavor:
         - php83:
-            docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php83:1.22.0-s17
+            docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php83:1.22.0-s18
         - php85:
             docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php85:1.22.0-s17
     jobs:
@@ -1118,7 +1118,7 @@
         - api-testing-{database}-{php}:
             php:
                 - php83:
-                    docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php83:1.22.0-s17
+                    docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php83:1.22.0-s18
                 - php85:
                     docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php85:1.22.0-s17
             packages-source: vendor

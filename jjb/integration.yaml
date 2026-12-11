@@ -125,7 +125,7 @@
         - 'integration-quibble-fullrun-{type}-{php}':
             php:
                 - php83:
-                    docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php83:1.22.0-s17
+                    docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php83:1.22.0-s18
                 - php85:
                     docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php85:1.22.0-s17
             type:
