@@ -1,3 +1,9 @@
+quibble-coverage (1.22.0-s19) wikimedia; urgency=high
+
+   Re-platform to PHP 8.5, like production
+
+ -- James D. Forrester <jforrester@wikimedia.org>  Fri, 11 Dec 2026 11:04:16 +0000
+
 quibble-coverage (1.22.0-s18) wikimedia; urgency=high
 
    Refresh for update in parent image node26:
