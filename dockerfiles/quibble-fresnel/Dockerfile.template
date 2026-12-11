@@ -1,4 +1,4 @@
-FROM {{ "quibble-bookworm-php83" | image_tag }}
+FROM {{ "quibble-bookworm-php85" | image_tag }}
 
 USER root
 
