@@ -177,6 +177,10 @@ def set_parameters(item, job, params):
     if params['ZUUL_PROJECT'].startswith('mediawiki/services/chromium-render'):
         params['PUPPETEER_SKIP_CHROMIUM_DOWNLOAD'] = 'true'
 
+    # These jobs only run in test, so Castor never saves their caches. T403270
+    if job.name in ('pywikibot-core-tox-sphinx', 'pywikibot-core-tox-typing'):
+        params['CASTOR_DISABLED'] = '1'
+
     # Trial of integration-cache-proxy as UploadWizard's npm registry, in the
     # test pipeline only so gating is unaffected. npm-cache-proxy writes the
     # userconfig only while the proxy is healthy, otherwise npm uses
