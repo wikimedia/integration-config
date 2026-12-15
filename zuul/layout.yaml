@@ -737,19 +737,6 @@ pipelines:
           branch: ^REL1_43$
 
   - !!merge : *test_pipeline
-    name: test-1_45
-    description: >
-      Variation of the "test" pipeline reserved for MediaWiki 1.45
-    trigger:
-      gerrit:
-        - !!merge : *test-event-patchset-created
-          branch: ^REL1_45$
-        - !!merge : *test-event-comment-recheck
-          branch: ^REL1_45$
-        - !!merge : *test-event-plus-one
-          branch: ^REL1_45$
-
-  - !!merge : *test_pipeline
     name: test-1_46
     description: >
       Variation of the "test" pipeline reserved for MediaWiki 1.46
@@ -998,15 +985,6 @@ pipelines:
       gerrit:
         - !!merge : *gate-and-submit-comment-added
           branch: ^REL1_43
-
-  - !!merge : *gate_and_submit_pipeline
-    name: gate-and-submit-1_45
-    description: >
-      Variation of the "gate-and-submit" pipeline reserved for MediaWiki 1.45.
-    trigger:
-      gerrit:
-        - !!merge : *gate-and-submit-comment-added
-          branch: ^REL1_45
 
   - !!merge : *gate_and_submit_pipeline
     name: gate-and-submit-1_46
@@ -1590,13 +1568,6 @@ project-templates:
       - mediawiki-composer-php81
       - mediawiki-node26
 
-    test-1_45:
-      - mediawiki-composer-php83
-      - mediawiki-node26
-    gate-and-submit-1_45:
-      - mediawiki-composer-php83
-      - mediawiki-node26
-
     test-1_46:
       - mediawiki-composer-php83
       - mediawiki-node26
@@ -1627,7 +1598,6 @@ project-templates:
   # As of 2026-12-16, our current CI testing targets are Node 24, plus:
   # master : PHP 8.3–8.5 (supported & tested), including browser tests
   # REL1_43: PHP 8.1–8.3 (supported & tested); not browser tests; LTS
-  # REL1_45: PHP 8.2–8.3 (supported & tested); not browser tests
   # REL1_46: PHP 8.3–8.5 (supported & tested); not browser tests
   # REL1_47: PHP 8.3–8.5 (supported & tested); not browser tests; LTS
   # wmf/*:   PHP 8.3&8.5 (supported & tested); not browser tests
@@ -1670,22 +1640,6 @@ project-templates:
       # - quibble-composer-mysql-php83-selenium
       # (T226945) Disabled on release branches
       # - mwext-phan-composer-php81
-
-    test-1_45:
-      - mediawiki-node26
-      - quibble-composer-mysql-php83
-      # Special non-voting jobs to see if the branch is ready for newer PHP versions
-      - quibble-composer-mysql-php84-non-voting
-      - quibble-composer-mysql-php85-non-voting
-      - quibble-composer-mysql-php86-non-voting
-    gate-and-submit-1_45:
-      - mediawiki-node26
-      - quibble-composer-mysql-php82
-      - quibble-composer-mysql-php83
-      # (T430415) Disabled on release branches
-      # - quibble-composer-mysql-php83-selenium
-      # (T226945) Disabled on release branches
-      # - mwext-phan-composer-php83
 
     test-1_46:
       - mediawiki-node26
@@ -1776,22 +1730,6 @@ project-templates:
       # (T231966 / T226945) Disabled until verified to work with composer
       # - mwext-phan-composer-php83
 
-    test-1_45:
-      - mediawiki-node26
-      - quibble-composer-mysql-php83
-      # Special non-voting jobs to see if the branch is ready for newer PHP versions
-      - quibble-composer-mysql-php84-non-voting
-      - quibble-composer-mysql-php85-non-voting
-      - quibble-composer-mysql-php86-non-voting
-    gate-and-submit-1_45:
-      - mediawiki-node26
-      - quibble-composer-mysql-php82
-      - quibble-composer-mysql-php83
-      # (T430415) Disabled on release branches
-      # - quibble-composer-mysql-php83-selenium
-      # (T231966 / T226945) Disabled until verified to work with composer
-      # - mwext-phan-composer-php83
-
     test-1_46:
       - mediawiki-node26
       - quibble-composer-mysql-php83
@@ -1855,11 +1793,6 @@ project-templates:
       - quibble-composer-mysql-php83
 
     # Note: BlueSpice does not support non-LTS branches, so we set them as no-ops.
-    test-1_45:
-      - noop
-    gate-and-submit-1_45:
-      - noop
-
     test-1_46:
       - noop
     gate-and-submit-1_46:
@@ -1926,20 +1859,6 @@ project-templates:
       - mediawiki-node26
       # (T226945) Disabled on release branches
       # - mwext-phan-composer-php81
-
-    test-1_45:
-      - quibble-composer-mysql-php83
-      - mediawiki-node26
-      # Special non-voting jobs to see if the branch is ready for newer PHP versions
-      - quibble-composer-mysql-php84-non-voting
-      - quibble-composer-mysql-php85-non-voting
-      - quibble-composer-mysql-php86-non-voting
-    gate-and-submit-1_45:
-      - quibble-composer-mysql-php82
-      - quibble-composer-mysql-php83
-      - mediawiki-node26
-      # (T226945) Disabled on release branches
-      # - mwext-phan-composer-php83
 
     test-1_46:
       - quibble-composer-mysql-php83
@@ -2021,20 +1940,6 @@ project-templates:
       # (T226945) Disabled until verified to work with composer
       # - mwext-phan-composer-php81
 
-    test-1_45:
-      - quibble-composer-mysql-php83
-      - mediawiki-node26
-      # Special non-voting jobs to see if the branch is ready for newer PHP versions
-      - quibble-composer-mysql-php84-non-voting
-      - quibble-composer-mysql-php85-non-voting
-      - quibble-composer-mysql-php86-non-voting
-    gate-and-submit-1_45:
-      - quibble-composer-mysql-php82
-      - quibble-composer-mysql-php83
-      - mediawiki-node26
-      # (T226945) Disabled until verified to work with composer
-      # - mwext-phan-composer-php83
-
     test-1_46:
       - quibble-composer-mysql-php83
       - mediawiki-node26
@@ -2085,10 +1990,6 @@ project-templates:
       - quibble-composer-mysql-php81-phpunit-standalone
     gate-and-submit-1_43:
       - quibble-composer-mysql-php81-phpunit-standalone
-    test-1_45:
-      - quibble-composer-mysql-php83-phpunit-standalone
-    gate-and-submit-1_45:
-      - quibble-composer-mysql-php83-phpunit-standalone
     test-1_46:
       - quibble-composer-mysql-php83-phpunit-standalone
     gate-and-submit-1_46:
@@ -2147,10 +2048,6 @@ project-templates:
       - quibble-with-Wikibase-extensions-browser-tests-only-composer-php81
     gate-and-submit-1_43:
       - quibble-with-Wikibase-extensions-browser-tests-only-composer-php81
-    test-1_45:
-      - quibble-with-Wikibase-extensions-browser-tests-only-composer-php83
-    gate-and-submit-1_45:
-      - quibble-with-Wikibase-extensions-browser-tests-only-composer-php83
     test-1_46:
       - quibble-with-Wikibase-extensions-browser-tests-only-composer-php83
     gate-and-submit-1_46:
@@ -2185,10 +2082,6 @@ project-templates:
     test-1_43:
       - mediawiki-tox
     gate-and-submit-1_43:
-      - mediawiki-tox
-    test-1_45:
-      - mediawiki-tox
-    gate-and-submit-1_45:
       - mediawiki-tox
     test-1_46:
       - mediawiki-tox
@@ -2319,10 +2212,6 @@ project-templates:
       - generic-node26-browser
     gate-and-submit-1_43:
       - generic-node26-browser
-    test-1_45:
-      - generic-node26-browser
-    gate-and-submit-1_45:
-      - generic-node26-browser
     test-1_46:
       - generic-node26-browser
     gate-and-submit-1_46:
@@ -2351,10 +2240,6 @@ project-templates:
       - generic-node26-rundoc
     gate-and-submit-1_43:
       - generic-node26-rundoc
-    test-1_45:
-      - generic-node26-rundoc
-    gate-and-submit-1_45:
-      - generic-node26-rundoc
     test-1_46:
       - generic-node26-rundoc
     gate-and-submit-1_46:
@@ -2376,10 +2261,6 @@ project-templates:
     test-1_43:
       - mediawiki-node26
     gate-and-submit-1_43:
-      - mediawiki-node26
-    test-1_45:
-      - mediawiki-node26
-    gate-and-submit-1_45:
       - mediawiki-node26
     test-1_46:
       - mediawiki-node26
@@ -2891,26 +2772,6 @@ projects:
       - quibble-for-mediawiki-core-composer-postgres-php81
       - quibble-for-mediawiki-core-composer-sqlite-php81
       - quibble-for-mediawiki-core-composertest-only-php81
-
-    test-1_45:
-      - mediawiki-core-phan-only-php83
-      - mediawiki-node26
-      # (T430415) Disabled on release branches
-      # - quibble-for-mediawiki-core-browser-tests-only-composer-mysql-php83
-      - quibble-for-mediawiki-core-composer-mysql-php83
-      - quibble-for-mediawiki-core-composertest-only-php83
-    gate-and-submit-1_45:
-      - mediawiki-core-phan-only-php83
-      - mediawiki-node26
-      # (T430415) Disabled on release branches
-      # - quibble-for-mediawiki-core-browser-tests-only-composer-mysql-php83
-      - quibble-for-mediawiki-core-composer-mysql-php82
-      - quibble-for-mediawiki-core-composer-mysql-php83
-      - quibble-for-mediawiki-core-composer-mysql-php84
-      - quibble-for-mediawiki-core-composer-mysql-php85
-      - quibble-for-mediawiki-core-composer-postgres-php83
-      - quibble-for-mediawiki-core-composer-sqlite-php83
-      - quibble-for-mediawiki-core-composertest-only-php83
 
     test-1_46:
       - mediawiki-core-phan-only-php83
@@ -5321,12 +5182,6 @@ projects:
       - quibble-with-WikibaseRepository-extensions-tests-php81
       # (T226945) Disabled on release branches
       # - mwext-phan-composer-php81
-    test-1_45:
-      - quibble-with-WikibaseClient-extensions-tests-php83
-      - quibble-with-WikibaseRepository-extensions-tests-php83
-    gate-and-submit-1_45:
-      - quibble-with-WikibaseClient-extensions-tests-php83
-      - quibble-with-WikibaseRepository-extensions-tests-php83
     test-1_46:
       - quibble-with-WikibaseClient-extensions-tests-php83
       - quibble-with-WikibaseRepository-extensions-tests-php83

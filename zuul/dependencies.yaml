@@ -1905,7 +1905,7 @@ LoginNotify:
     # extras
     - AntiSpoof
     - CentralAuth
-    # Only required for release branches 1.45 and before
+    # Only required for release branch 1.43; drop once that is EOL
     - CheckUser
 
 MagicLinkAuthentication:

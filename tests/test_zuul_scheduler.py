@@ -53,10 +53,6 @@ MEDIAWIKI_VERSIONS = {
         'branch': 'REL1_43',
         'pipeline-suffix': '1_43',
     },
-    'Release 1.45': {
-        'branch': 'REL1_45',
-        'pipeline-suffix': '1_45',
-    },
     'Release 1.46': {
         'branch': 'REL1_46',
         'pipeline-suffix': '1_46',
@@ -1369,7 +1365,7 @@ class TestZuulScheduler(unittest.TestCase):
         change.branch = 'master'
         self.assertTrue(job.changeMatches(change))
         # Release branches are not part of the trial
-        change.branch = 'REL1_45'
+        change.branch = 'REL1_46'
         self.assertFalse(job.changeMatches(change))
 
     def test_wmf_pipelines_are_only_for_mediawiki(self):
