@@ -1267,10 +1267,11 @@ jobs:
         - 'src/models/policy_violation/requirements.txt'
         - 'python/requirements.txt'
 
-  - name: ^trigger-inference-services-pipeline-policy-violation-cope-b-a4b-publish
+  - name: ^trigger-inference-services-pipeline-policy-violation-cope-b-a4b
     files:
         - '.pipeline/policy_violation/blubber_cope_b_a4b.yaml'
         - 'src/models/policy_violation/cope_b_a4b/.*'
+        - 'test/unit/policy_violation/.*'
         - 'python/requirements.txt'
 
   - name: ^trigger-inference-services-pipeline-editing-suggestions
@@ -2527,6 +2528,7 @@ projects:
       - trigger-inference-services-pipeline-tool-server
       - trigger-inference-services-pipeline-semantic-highlighting
       - trigger-inference-services-pipeline-decision-models-clef
+      - trigger-inference-services-pipeline-policy-violation-cope-b-a4b
     gate-and-submit:
       - trigger-inference-services-pipeline-outlink
       - trigger-inference-services-pipeline-revertrisk
@@ -2542,6 +2544,7 @@ projects:
       - trigger-inference-services-pipeline-tool-server
       - trigger-inference-services-pipeline-semantic-highlighting
       - trigger-inference-services-pipeline-decision-models-clef
+      - trigger-inference-services-pipeline-policy-violation-cope-b-a4b
     postmerge:
       - trigger-inference-services-pipeline-outlink-publish
       - trigger-inference-services-pipeline-revertrisk-publish

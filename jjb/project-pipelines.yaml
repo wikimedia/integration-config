@@ -342,6 +342,7 @@
         - embeddings-publish
         - embeddings-transformers
         - policy-violation-cope-a-9b-publish
+        - policy-violation-cope-b-a4b
         - policy-violation-cope-b-a4b-publish
         - editing-suggestions
         - editing-suggestions-publish
@@ -382,6 +383,7 @@
         # trigger-inference-services-pipeline-embeddings-publish
         # trigger-inference-services-pipeline-embeddings-transformers
         # trigger-inference-services-pipeline-policy-violation-cope-a-9b-publish
+        # trigger-inference-services-pipeline-policy-violation-cope-b-a4b
         # trigger-inference-services-pipeline-policy-violation-cope-b-a4b-publish
         # trigger-inference-services-pipeline-editing-suggestions
         # trigger-inference-services-pipeline-editing-suggestions-publish
@@ -421,6 +423,7 @@
         # inference-services-pipeline-embeddings-publish
         # inference-services-pipeline-embeddings-transformers
         # inference-services-pipeline-policy-violation-cope-a-9b-publish
+        # inference-services-pipeline-policy-violation-cope-b-a4b
         # inference-services-pipeline-policy-violation-cope-b-a4b-publish
         # inference-services-pipeline-editing-suggestions
         # inference-services-pipeline-editing-suggestions-publish
