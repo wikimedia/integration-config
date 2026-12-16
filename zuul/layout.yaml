@@ -536,6 +536,7 @@ pipelines:
            - ^wiki@ituco\.dev$ # E75ti
            - ^wiki@physikerwelt\.de$
            - ^wiki@sportshead\.dev$ # Sportzpikachu
+           - ^wiki\.code@hridyesh\.com$ # Hridyesh_Gupta, T446294
            - ^wikimedia@agamya\.dev$
            - ^wikimedia@blankeclair\.slmail\.me$
            - ^wikimedia@bjorn\.ml$ # Bjornskjald, former GCI student
