@@ -1,3 +1,9 @@
+composer-php84 (8.4.27-s7) wikimedia; urgency=high
+
+  * Upgrade PHP to 8.2.37/8.3.38/8.4.29/8.5.14/8.6.1
+
+ -- Tyler Cipriani <tcipriani@wikimedia.org>  Thu, 17 Dec 2026 12:06:25 -0700
+
 composer-php84 (8.4.27-s6) wikimedia; urgency=high
 
    Refresh for update in parent image composer-scratch:

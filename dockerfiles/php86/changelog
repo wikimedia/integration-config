@@ -1,3 +1,9 @@
+php86 (8.6.1) wikimedia; urgency=high
+
+  * Upgrade PHP to 8.2.37/8.3.38/8.4.29/8.5.14/8.6.1
+
+ -- Tyler Cipriani <tcipriani@wikimedia.org>  Thu, 17 Dec 2026 12:06:24 -0700
+
 php86 (8.6.0) wikimedia; urgency=high
 
    Initial release with PHP 8.6.0.

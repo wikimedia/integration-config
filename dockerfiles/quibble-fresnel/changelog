@@ -1,3 +1,9 @@
+quibble-fresnel (1.22.0-s19) wikimedia; urgency=high
+
+  * Upgrade PHP to 8.2.37/8.3.38/8.4.29/8.5.14/8.6.1
+
+ -- Tyler Cipriani <tcipriani@wikimedia.org>  Thu, 17 Dec 2026 12:06:23 -0700
+
 quibble-fresnel (1.22.0-s18) wikimedia; urgency=high
 
    Re-platform to PHP 8.5, like production
