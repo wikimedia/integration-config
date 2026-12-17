@@ -1381,6 +1381,7 @@ ConfirmEdit:
     # no requirements in extension.json
     # extras
     - AbuseFilter
+    - AntiSpoof
     - CentralAuth
     - GlobalBlocking
     - MobileFrontend
