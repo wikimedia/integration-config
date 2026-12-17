@@ -242,6 +242,7 @@ CommentStreams:
 
 ConfirmEdit:
   - AbuseFilter
+  - CentralAuth
   - GlobalBlocking
   - Math
   - MobileFrontend
