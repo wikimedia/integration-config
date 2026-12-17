@@ -909,6 +909,7 @@ WikibaseCirrusSearch:
   - Wikibase
 
 WikibaseLexeme:
+  - ConfirmEdit
   - Wikibase
   - Scribunto
 

@@ -2886,6 +2886,7 @@ WikibaseLexeme:
     # extras
     - CirrusSearch
     - cldr
+    - ConfirmEdit
     - Elastica
     - Wikibase
     - WikibaseCirrusSearch
