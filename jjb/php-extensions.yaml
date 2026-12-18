@@ -21,15 +21,15 @@
     name: php-compile-jobs
     php:
      - php82:
-          image: docker-registry.wikimedia.org/releng/php82-compile:8.2.35-s5
+          image: docker-registry.wikimedia.org/releng/php82-compile:8.2.35-s6
      - php83:
-          image: docker-registry.wikimedia.org/releng/php83-compile:8.3.37-s2
+          image: docker-registry.wikimedia.org/releng/php83-compile:8.3.37-s3
      - php84:
-          image: docker-registry.wikimedia.org/releng/php84-compile:8.4.27-s5
+          image: docker-registry.wikimedia.org/releng/php84-compile:8.4.27-s6
      - php85:
-          image: docker-registry.wikimedia.org/releng/php85-compile:8.5.13-s2
+          image: docker-registry.wikimedia.org/releng/php85-compile:8.5.13-s3
      - php86:
-          image: docker-registry.wikimedia.org/releng/php86-compile:8.6.0-s2
+          image: docker-registry.wikimedia.org/releng/php86-compile:8.6.0-s3
     jobs:
       - 'php-compile-{php}'
 
@@ -45,7 +45,7 @@
         entrypoint: /run-coverage.sh
         volumes:
             src:
-        image: docker-registry.wikimedia.org/releng/php83-compile:8.3.37-s2
+        image: docker-registry.wikimedia.org/releng/php83-compile:8.3.37-s3
      - cover-publish:
         src: 'src/coverage'
         dest: '$DOC_PROJECT'
@@ -76,14 +76,14 @@
     name: pie-build-jobs
     php:
      - php82:
-          image: docker-registry.wikimedia.org/releng/php82-compile:8.2.35-s5
+          image: docker-registry.wikimedia.org/releng/php82-compile:8.2.35-s6
      - php83:
-          image: docker-registry.wikimedia.org/releng/php83-compile:8.3.37-s2
+          image: docker-registry.wikimedia.org/releng/php83-compile:8.3.37-s3
      - php84:
-          image: docker-registry.wikimedia.org/releng/php84-compile:8.4.27-s5
+          image: docker-registry.wikimedia.org/releng/php84-compile:8.4.27-s6
      - php85:
-          image: docker-registry.wikimedia.org/releng/php85-compile:8.5.13-s2
+          image: docker-registry.wikimedia.org/releng/php85-compile:8.5.13-s3
      - php86:
-          image: docker-registry.wikimedia.org/releng/php86-compile:8.6.0-s2
+          image: docker-registry.wikimedia.org/releng/php86-compile:8.6.0-s3
     jobs:
       - 'php-pie-build-{php}'

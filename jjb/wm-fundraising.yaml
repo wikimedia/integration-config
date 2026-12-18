@@ -39,12 +39,12 @@
     branch:
      - REL1_43:
          phpflavor: php82
-         docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php82:1.22.0-s15
+         docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php82:1.22.0-s16
          entrypoint: quibble-with-supervisord
          donation_interface_branch: master
      - REL1_47:
          phpflavor: php84
-         docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php84:1.22.0-s15
+         docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php84:1.22.0-s16
          entrypoint: quibble-with-supervisord
          donation_interface_branch: master
     jobs:
@@ -100,11 +100,11 @@
     branch:
      - REL1_43:
          phpflavor: php82
-         docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php82:1.22.0-s15
+         docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php82:1.22.0-s16
          entrypoint: quibble-with-supervisord
      - REL1_47:
          phpflavor: php84
-         docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php84:1.22.0-s15
+         docker_image: docker-registry.wikimedia.org/releng/quibble-bookworm-php84:1.22.0-s16
          entrypoint: quibble-with-supervisord
     jobs:
      - quibble-fundraising-{ext}-{branch}-{phpflavor}
