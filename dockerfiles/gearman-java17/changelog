@@ -1,3 +1,10 @@
+gearman-java17 (1.0.0-s9) wikimedia; urgency=high
+
+   Refresh for update in parent image java17:
+   Upgrade to java17.0.21.1+2
+
+ -- Tyler Cipriani <tcipriani@wikimedia.org>  Fri, 18 Dec 2026 12:36:14 -0700
+
 gearman-java17 (1.0.0-s8) wikimedia; urgency=high
 
    Rebuild for update in base image:
