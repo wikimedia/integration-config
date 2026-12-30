@@ -2058,6 +2058,7 @@ Newsletter:
   dependencies:
     # From extension.json:
     - Echo
+    - UserMerge
 
 NewUserMessage:
   recurse: false

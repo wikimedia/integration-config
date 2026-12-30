@@ -549,6 +549,7 @@ MultimediaViewer:
 
 Newsletter:
   - Echo
+  - UserMerge
 
 NewUserMessage:
   - CheckUser
